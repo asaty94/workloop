@@ -66,7 +66,6 @@ AI は、スキルの `template/` のひな形で Issue と PR を書きます�
 
 リポジトリ独自の項目を Issue・PR に書かせたいときは、そのリポジトリの `CLAUDE.md` に書きます。
 
-
 ## 同梱している第三者のスキル
 
 `skills/grill-with-docs/`・`skills/grilling/`・`skills/domain-modeling/` は、[mattpocock/skills](https://github.com/mattpocock/skills) のコミット [`72188b2`](https://github.com/mattpocock/skills/tree/72188b29f453b07d5759c56e303e1542cb1cea92) から、改変せずにコピーしたものです。元の MIT License（Copyright (c) 2026 Matt Pocock）を、各フォルダの `LICENSE` に置いています。
