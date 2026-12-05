@@ -92,7 +92,7 @@ main は次の操作を、担当者に聞かずに、作業の流れの中で必
 
 2. 作業ブランチを作り、そこで変更する。Issue がある場合は、着手時に `gh issue edit Issue番号 --add-assignee @me` で担当者を追加する。既存の担当者は残す。
    - ブランチ名は内容を表す英小文字・数字・ハイフンとし、Issue があれば番号を先頭に付ける。例: `13-update-work-plan`、`fix-readme-link`。
-   - grill-with-docs のために手順 1 で作ったブランチは、そのまま使う。push する前に Issue を作ったなら、`git branch -m` で番号を先頭に付ける。
+   - grill-with-docs のために手順 1 で作ったブランチは、そのまま使う。その後で Issue を作ったら、push する前に `git branch -m` で番号を先頭に付ける。
 3. Issue がある場合は、空コミットとドラフト PR を作り、「背景」に関連 Issue と作業の目的を書く（5 章）。Issue がない場合は、手順 6 で PR を作る。
 4. 自ら、または execution への委任で作業を実施する。
 
