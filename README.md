@@ -36,7 +36,16 @@ Claude Code で、次の 2 つを別々に送ります。
 
 ## 中身
 
-スキルは `workloop` の 1 つです。リポジトリのファイルを変える依頼で自動的に使われ、`/workloop:workloop` で呼び出すこともできます。
+スキルは次の 4 つです。
+
+| スキル | 呼び出し | 役割 |
+|---|---|---|
+| `workloop` | リポジトリのファイルを変える依頼で自動的に使われる。`/workloop:workloop` でも呼び出せる | 作業の進め方 |
+| `grill-with-docs` | 人が `/workloop:grill-with-docs` で呼び出す（AI からは呼べない） | 作業の定義を問答で詰め、用語集（`GLOSSARY.md`）と ADR（`docs/adr/`）を書く |
+| `grilling` | grill-with-docs から呼ばれる | 問答の進め方 |
+| `domain-modeling` | grill-with-docs から呼ばれる | 用語集と ADR の書き方 |
+
+`grill-with-docs`・`grilling`・`domain-modeling` は、Matt Pocock の [mattpocock/skills](https://github.com/mattpocock/skills) を改変せずに同梱したものです（後述）。workloop は、目的・完了条件を決めきれない作業や、計画・仕様を作る作業の定義で grill-with-docs を使う前提で書かれています。
 
 ```
 skills/workloop/
@@ -48,6 +57,9 @@ skills/workloop/
 │   └── pull_request.md  PR
 └── scripts/
     └── check.sh     ログ・PR・Issue の形式の確認と、時間の記録の計算
+skills/grill-with-docs/  grilling と domain-modeling を呼び出す
+skills/grilling/         問答の進め方
+skills/domain-modeling/  用語集・ADR の書き方（GLOSSARY-FORMAT.md、ADR-FORMAT.md）
 agents/              サブエージェント execution・verification・confirmation
 scripts/             プラグインの改善に使う情報の収集（作業対象リポジトリには不要）
 ```
@@ -57,6 +69,8 @@ scripts/             プラグインの改善に使う情報の収集（作業�
 ## 作業対象リポジトリ側に置くとよいもの
 
 スキルは、作業対象リポジトリにある `specification/work/` の「レビュー項目の例」を参照します。なくても動きます。
+
+`GLOSSARY.md` と `docs/adr/` は、grill-with-docs が必要になった時点で作ります。前もって用意する必要はありません。
 
 ### Issue・PR のテンプレート（任意）
 
@@ -75,6 +89,14 @@ scripts/collect-feedback.sh owner/repo-a owner/repo-b > /tmp/workloop-feedback.m
 
 - リポジトリを指定しないときは、GitHub のコード検索で `.claude/settings.json` に `workloop@workloop` があるリポジトリを探します。対象は、`gh` の認証で見えるリポジトリのうち、検索の索引に入っているものだけです。`.claude/settings.json` を置かずに使っているリポジトリは見つからないので、指定してください。
 - 出力には業務の内容が混じることがあります。このリポジトリは公開されているので、出力はコミットせず、内容を確かめて必要なことだけを Issue にしてください。
+
+## 同梱している第三者のスキル
+
+`skills/grill-with-docs/`・`skills/grilling/`・`skills/domain-modeling/` は、[mattpocock/skills](https://github.com/mattpocock/skills) のコミット [`72188b2`](https://github.com/mattpocock/skills/tree/72188b29f453b07d5759c56e303e1542cb1cea92) から、改変せずにコピーしたものです。元の MIT License（Copyright (c) 2026 Matt Pocock）を、各フォルダの `LICENSE` に置いています。
+
+- 改変しないでください。workloop との関わりは `skills/workloop/SKILL.md` の 9 章に書きます。
+- 元の版に合わせるときは、上の 3 つのフォルダを元のリポジトリの `skills/engineering/grill-with-docs`・`skills/productivity/grilling`・`skills/engineering/domain-modeling` で置き換え、この節のコミットを書き換えます。
+- mattpocock-skills プラグインも入れていると、同じスキルが 2 つ並びます。どちらを使っても動きますが、workloop と一緒に使うときは `workloop:` の付いたほうを使ってください。
 
 ## 更新の配り方
 
