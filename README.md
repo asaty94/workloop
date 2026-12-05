@@ -52,7 +52,6 @@ skills/directory-structure/  計画・仕様・成果物の置き場所
 skills/grill-with-docs/  grilling と domain-modeling を呼び出す
 skills/grilling/         問答の進め方
 skills/domain-modeling/  用語集・ADR の書き方（GLOSSARY-FORMAT.md、ADR-FORMAT.md）
-scripts/             プラグインの改善に使う情報の収集（作業対象リポジトリには不要）
 ```
 
 ## 作業対象リポジトリ側に置くとよいもの
@@ -67,17 +66,6 @@ AI は、スキルの `template/` のひな形で Issue と PR を書きます�
 
 リポジトリ独自の項目を Issue・PR に書かせたいときは、そのリポジトリの `CLAUDE.md` に書きます。
 
-## 改善のための情報収集
-
-作業のログ（`work/log/*.md`）には、使ったプラグインの版と「workloop への気づき」の欄があります。`scripts/collect-feedback.sh` は、この欄を各リポジトリから集めて Markdown で出力します。
-
-```sh
-scripts/collect-feedback.sh > /tmp/workloop-feedback.md                     # 自動で探す
-scripts/collect-feedback.sh owner/repo-a owner/repo-b > /tmp/workloop-feedback.md   # 指定する
-```
-
-- リポジトリを指定しないときは、GitHub のコード検索で `.claude/settings.json` に `workloop@workloop` があるリポジトリを探します。対象は、`gh` の認証で見えるリポジトリのうち、検索の索引に入っているものだけです。`.claude/settings.json` を置かずに使っているリポジトリは見つからないので、指定してください。
-- 出力には業務の内容が混じることがあります。このリポジトリは公開されているので、出力はコミットせず、内容を確かめて必要なことだけを Issue にしてください。
 
 ## 同梱している第三者のスキル
 
