@@ -40,7 +40,7 @@ Claude Code で、次の 2 つを別々に送ります。
 
 | スキル | 呼び出し | 役割 |
 |---|---|---|
-| `directory-structure` | 計画・仕様の文書や成果物のフォルダを扱うときに自動的に使われる | `plan/`・`specification/` の置き場所と、成果物と最上位のフォルダ名を合わせる決まり |
+| `directory-structure` | 計画・仕様の文書や成果物のフォルダを扱うときに自動的に使われる | `plan/`・`specification/`・`GLOSSARY.md`・`docs/adr/` の置き場所と、成果物と最上位のフォルダ名を合わせる決まり |
 | `grill-with-docs` | 人が `/workloop:grill-with-docs` で呼び出す（AI からは呼べない） | 作業の定義を問答で詰め、用語集（`GLOSSARY.md`）と ADR（`docs/adr/`）を書く |
 | `grilling` | grill-with-docs から呼ばれる | 問答の進め方 |
 | `domain-modeling` | grill-with-docs から呼ばれる | 用語集と ADR の書き方 |
