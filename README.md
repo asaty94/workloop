@@ -36,10 +36,11 @@ Claude Code で、次の 2 つを別々に送ります。
 
 ## 中身
 
-スキルは次の 3 つです。
+スキルは次の 4 つです。
 
 | スキル | 呼び出し | 役割 |
 |---|---|---|
+| `directory-structure` | 計画・仕様の文書や成果物のフォルダを扱うときに自動的に使われる | `plan/`・`specification/` の置き場所と、成果物と最上位のフォルダ名を合わせる決まり |
 | `grill-with-docs` | 人が `/workloop:grill-with-docs` で呼び出す（AI からは呼べない） | 作業の定義を問答で詰め、用語集（`GLOSSARY.md`）と ADR（`docs/adr/`）を書く |
 | `grilling` | grill-with-docs から呼ばれる | 問答の進め方 |
 | `domain-modeling` | grill-with-docs から呼ばれる | 用語集と ADR の書き方 |
@@ -47,10 +48,10 @@ Claude Code で、次の 2 つを別々に送ります。
 `grill-with-docs`・`grilling`・`domain-modeling` は、Matt Pocock の [mattpocock/skills](https://github.com/mattpocock/skills) を改変せずに同梱したものです（後述）。
 
 ```
+skills/directory-structure/  計画・仕様・成果物の置き場所
 skills/grill-with-docs/  grilling と domain-modeling を呼び出す
 skills/grilling/         問答の進め方
 skills/domain-modeling/  用語集・ADR の書き方（GLOSSARY-FORMAT.md、ADR-FORMAT.md）
-scripts/             プラグインの改善に使う情報の収集（作業対象リポジトリには不要）
 ```
 
 ## 作業対象リポジトリ側に置くとよいもの
@@ -64,18 +65,6 @@ scripts/             プラグインの改善に使う情報の収集（作業�
 AI は、スキルの `template/` のひな形で Issue と PR を書きます。スキルは、作業対象リポジトリの `.github/` のテンプレートを参照しません。人が GitHub の画面から作る Issue・PR も同じ形にしたいときは、`template/issue.md` を `.github/ISSUE_TEMPLATE/作業.md` に、`template/pull_request.md` を `.github/pull_request_template.md` にコピーします。
 
 リポジトリ独自の項目を Issue・PR に書かせたいときは、そのリポジトリの `CLAUDE.md` に書きます。
-
-## 改善のための情報収集
-
-作業のログ（`work/log/*.md`）には、使ったプラグインの版と「workloop への気づき」の欄があります。`scripts/collect-feedback.sh` は、この欄を各リポジトリから集めて Markdown で出力します。
-
-```sh
-scripts/collect-feedback.sh > /tmp/workloop-feedback.md                     # 自動で探す
-scripts/collect-feedback.sh owner/repo-a owner/repo-b > /tmp/workloop-feedback.md   # 指定する
-```
-
-- リポジトリを指定しないときは、GitHub のコード検索で `.claude/settings.json` に `workloop@workloop` があるリポジトリを探します。対象は、`gh` の認証で見えるリポジトリのうち、検索の索引に入っているものだけです。`.claude/settings.json` を置かずに使っているリポジトリは見つからないので、指定してください。
-- 出力には業務の内容が混じることがあります。このリポジトリは公開されているので、出力はコミットせず、内容を確かめて必要なことだけを Issue にしてください。
 
 ## 同梱している第三者のスキル
 
