@@ -36,11 +36,12 @@ Claude Code で、次の 2 つを別々に送ります。
 
 ## 中身
 
-スキルは次の 4 つです。
+スキルは次の 5 つです。
 
 | スキル | 呼び出し | 役割 |
 |---|---|---|
 | `directory-structure` | 計画・仕様の文書や成果物のフォルダを扱うときに自動的に使われる | `plan/`・`specification/` の置き場所と、成果物と最上位のフォルダ名を合わせる決まり |
+| `prototype` | 話し合うだけでは決められない問いがあるときに自動的に使われる。`/workloop:prototype` でも呼び出せる | 使い捨ての試作で問いに答え、答えを本物に取り込み、試作は `prototype/<名前>` ブランチに残す |
 | `grill-with-docs` | 人が `/workloop:grill-with-docs` で呼び出す（AI からは呼べない） | 作業の定義を問答で詰め、用語集（`GLOSSARY.md`）と ADR（`docs/adr/`）を書く |
 | `grilling` | grill-with-docs から呼ばれる | 問答の進め方 |
 | `domain-modeling` | grill-with-docs から呼ばれる | 用語集と ADR の書き方 |
@@ -49,6 +50,7 @@ Claude Code で、次の 2 つを別々に送ります。
 
 ```
 skills/directory-structure/  計画・仕様・成果物の置き場所
+skills/prototype/        使い捨ての試作（RUN.md：動かして確かめる、COMPARE.md：並べて比べる）
 skills/grill-with-docs/  grilling と domain-modeling を呼び出す
 skills/grilling/         問答の進め方
 skills/domain-modeling/  用語集・ADR の書き方（GLOSSARY-FORMAT.md、ADR-FORMAT.md）
@@ -73,6 +75,16 @@ AI は、スキルの `template/` のひな形で Issue と PR を書きます�
 - 改変しないでください。
 - 元の版に合わせるときは、上の 3 つのフォルダを元のリポジトリの `skills/engineering/grill-with-docs`・`skills/productivity/grilling`・`skills/engineering/domain-modeling` で置き換え、この節のコミットを書き換えます。
 - mattpocock-skills プラグインも入れていると、同じスキルが 2 つ並びます。どちらを使っても動きますが、workloop と一緒に使うときは `workloop:` の付いたほうを使ってください。
+
+### 改変して同梱しているもの
+
+`skills/prototype/` は、[mattpocock/skills](https://github.com/mattpocock/skills) のコミット [`f72828b`](https://github.com/mattpocock/skills/tree/f72828b1963140a33111a18bb3c4c64ebac305bc) の `skills/engineering/prototype` を改変したものです。元の MIT License（Copyright (c) 2026 Matt Pocock）を `skills/prototype/LICENSE` に置いています。
+
+- 元はプログラムの試作だけを扱っていたので、本・文章・Webサイト・作業の仕組みなど、成果物の種類を問わない形に書き換えました。
+- 元の `LOGIC.md` と `UI.md` は、`RUN.md`（動かして確かめる）と `COMPARE.md`（並べて比べる）に一般化しました。
+- 答えの残し先を、`directory-structure` の決まり（決定とその理由は ADR、それ以外は Issue）に合わせました。
+- 元の考え方（試作は削除せず、main にマージしない `prototype/<名前>` ブランチに残し、Issue からそのブランチを参照する）は変えていません。
+- mattpocock-skills プラグインも入れていると `prototype` が 2 つ並びます。workloop と一緒に使うときは `workloop:prototype` を使ってください。
 
 ## 更新の配り方
 
