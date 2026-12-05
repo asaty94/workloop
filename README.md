@@ -36,10 +36,11 @@ Claude Code で、次の 2 つを別々に送ります。
 
 ## 中身
 
-スキルは次の 3 つです。
+スキルは次の 4 つです。
 
 | スキル | 呼び出し | 役割 |
 |---|---|---|
+| `directory-structure` | 計画・仕様の文書や成果物のフォルダを扱うときに自動的に使われる | `plan/`・`specification/` の置き場所と、成果物と最上位のフォルダ名を合わせる決まり |
 | `grill-with-docs` | 人が `/workloop:grill-with-docs` で呼び出す（AI からは呼べない） | 作業の定義を問答で詰め、用語集（`GLOSSARY.md`）と ADR（`docs/adr/`）を書く |
 | `grilling` | grill-with-docs から呼ばれる | 問答の進め方 |
 | `domain-modeling` | grill-with-docs から呼ばれる | 用語集と ADR の書き方 |
@@ -47,6 +48,7 @@ Claude Code で、次の 2 つを別々に送ります。
 `grill-with-docs`・`grilling`・`domain-modeling` は、Matt Pocock の [mattpocock/skills](https://github.com/mattpocock/skills) を改変せずに同梱したものです（後述）。
 
 ```
+skills/directory-structure/  計画・仕様・成果物の置き場所
 skills/grill-with-docs/  grilling と domain-modeling を呼び出す
 skills/grilling/         問答の進め方
 skills/domain-modeling/  用語集・ADR の書き方（GLOSSARY-FORMAT.md、ADR-FORMAT.md）
