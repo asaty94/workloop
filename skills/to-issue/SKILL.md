@@ -18,7 +18,6 @@ disable-model-invocation: true
 ### 1. 材料を集める
 
 - 引数に Issue の番号・URL を渡されたら、`gh issue view <番号> --json number,title,body,comments` で本文とコメントを読む。
-- `specification/`・`plan/` のパスを渡されたら、そのファイルを読む。
 - 何も渡されなければ、これまでの会話から作る。
 - 成果物の現状を必要なだけ見る。言葉はリポジトリの `GLOSSARY.md` にそろえ、関わる範囲の ADR（`docs/adr/`）に反しないようにする。どちらもなければ気にしなくてよい。
 
