@@ -36,12 +36,13 @@ Claude Code で、次の 2 つを別々に送ります。
 
 ## 中身
 
-スキルは次の 5 つです。
+スキルは次の 6 つです。
 
 | スキル | 呼び出し | 役割 |
 |---|---|---|
 | `directory-structure` | 計画・仕様の文書や成果物のフォルダを扱うときに自動的に使われる | `plan/`・`specification/`・`GLOSSARY.md`・`docs/adr/` の置き場所と、成果物と最上位のフォルダ名を合わせる決まり |
 | `prototype` | 話し合うだけでは決められない問いがあるときに自動的に使われる。`/workloop:prototype` でも呼び出せる | プロトタイプ（試作）で問いに答えを出し、答えを成果物に取り込み、プロトタイプは main にマージしない `prototype/<名前>` ブランチに残す |
+| `to-issue` | 人が `/workloop:to-issue` で呼び出す（AI からは呼べない） | 会話・計画・仕様を作業の Issue（概要・要件・対象外）にまとめて GitHub に作る。大きければ複数の作業に分け、依存を紐付ける |
 | `grill-with-docs` | 人が `/workloop:grill-with-docs` で呼び出す（AI からは呼べない） | 作業の定義を問答で詰め、用語集（`GLOSSARY.md`）と ADR（`docs/adr/`）を書く |
 | `grilling` | grill-with-docs から呼ばれる | 問答の進め方 |
 | `domain-modeling` | grill-with-docs から呼ばれる | 用語集と ADR の書き方 |
@@ -51,6 +52,7 @@ Claude Code で、次の 2 つを別々に送ります。
 ```
 skills/directory-structure/  計画・仕様・成果物の置き場所
 skills/prototype/        プロトタイプ（RUN.md：動かして確かめる型、COMPARE.md：並べて比べる型）
+skills/to-issue/         作業の Issue を作る（ISSUE.md：Issue のひな形）
 skills/grill-with-docs/  grilling と domain-modeling を呼び出す
 skills/grilling/         問答の進め方
 skills/domain-modeling/  用語集・ADR の書き方（GLOSSARY-FORMAT.md、ADR-FORMAT.md）
@@ -62,11 +64,11 @@ skills/domain-modeling/  用語集・ADR の書き方（GLOSSARY-FORMAT.md、ADR
 
 `GLOSSARY.md` と `docs/adr/` は、grill-with-docs が必要になった時点で作ります。前もって用意する必要はありません。
 
-### Issue・PR のテンプレート（任意）
+### Issue のテンプレート（任意）
 
-AI は、スキルの `template/` のひな形で Issue と PR を書きます。スキルは、作業対象リポジトリの `.github/` のテンプレートを参照しません。人が GitHub の画面から作る Issue・PR も同じ形にしたいときは、`template/issue.md` を `.github/ISSUE_TEMPLATE/作業.md` に、`template/pull_request.md` を `.github/pull_request_template.md` にコピーします。
+AI は、`to-issue` スキルの `ISSUE.md` のひな形で Issue を書きます。スキルは、作業対象リポジトリの `.github/` のテンプレートを参照しません。人が GitHub の画面から作る Issue も同じ形にしたいときは、`skills/to-issue/ISSUE.md` を `.github/ISSUE_TEMPLATE/作業.md` にコピーします。
 
-リポジトリ独自の項目を Issue・PR に書かせたいときは、そのリポジトリの `CLAUDE.md` に書きます。
+リポジトリ独自の項目を Issue に書かせたいときは、そのリポジトリの `CLAUDE.md` に書きます。
 
 ## 同梱している第三者のスキル
 
@@ -85,6 +87,13 @@ AI は、スキルの `template/` のひな形で Issue と PR を書きます�
 - 答えの残し先を、`directory-structure` の決まり（決定とその理由は ADR、それ以外は Issue）に合わせました。
 - 元の考え方（試作は削除せず、main にマージしない `prototype/<名前>` ブランチに残し、Issue からそのブランチを参照する）は変えていません。
 - mattpocock-skills プラグインも入れていると `prototype` が 2 つ並びます。workloop と一緒に使うときは `workloop:prototype` を使ってください。
+
+`skills/to-issue/` は、[mattpocock/skills](https://github.com/mattpocock/skills) のコミット [`f72828b`](https://github.com/mattpocock/skills/tree/f72828b1963140a33111a18bb3c4c64ebac305bc) の `skills/engineering/to-spec` と `skills/engineering/to-tickets` を組み合わせて改変したものです。元の MIT License（Copyright (c) 2026 Matt Pocock）を `skills/to-issue/LICENSE` に置いています。
+
+- to-spec からは、聞き取りをせずに決まったことをまとめる考え方を取りました。仕様そのものは Issue にせず、`specification/` に置きます。テストの接点（seam）を決める手順は、プログラムに特有なので持ち込んでいません。
+- to-tickets からは、作業を単独で完了を確かめられる単位に分け、下書きを利用者に承認させてから、依存先から順に作る流れを取りました。分け方の決まりは成果物の種類を問わない形に一般化し、expand–contract は持ち込んでいません。
+- Issue の見出しを、概要・要件・対象外の 3 つに固定しました。依存と親子関係は見出しにせず、GitHub の機能で紐付けます。
+- 対象は GitHub だけにし、ラベル（`ready-for-agent` など）は付けません。
 
 ## 更新の配り方
 
