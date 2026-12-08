@@ -42,7 +42,7 @@ Claude Code で、次の 2 つを別々に送ります。
 |---|---|---|
 | `directory-structure` | 計画・仕様の文書や成果物のフォルダを扱うときに自動的に使われる | `plan/`・`specification/`・`GLOSSARY.md`・`docs/adr/` の置き場所と、成果物と最上位のフォルダ名を合わせる決まり |
 | `prototype` | 話し合うだけでは決められない問いがあるときに自動的に使われる。`/workloop:prototype` でも呼び出せる | プロトタイプ（試作）で問いに答えを出し、答えを成果物に取り込み、プロトタイプは main にマージしない `prototype/<名前>` ブランチに残す |
-| `kickoff` | 人が `/workloop:kickoff` で呼び出す（AI からは呼べない） | 作業の目的と進め方を grill-with-docs と同じ問答で詰め、すぐに実行するか、`to-issue` で Issue にして後で取り組むかを利用者に選んでもらう。Issue から始めたときは、そのまま実行する |
+| `kickoff` | 人が `/workloop:kickoff` で呼び出す（AI からは呼べない） | 作業の目的と進め方を grill-with-docs と同じ問答で詰め、すぐに実行するか、`to-issue` で Issue にして後で取り組むかを利用者に選んでもらう。Issue から始めたときは、問答をせずにその Issue を実行する |
 | `to-issue` | 人が `/workloop:to-issue` で呼び出すか、`kickoff` で「Issue にする」を選んだときに使われる | 会話・計画・仕様を作業の Issue（概要・要件・対象外）にまとめて GitHub に作る。大きければ複数の作業に分け、依存を紐付ける |
 | `grill-with-docs` | 人が `/workloop:grill-with-docs` で呼び出す（AI からは呼べない） | 作業の定義を問答で詰め、用語集（`GLOSSARY.md`）と ADR（`docs/adr/`）を書く |
 | `grilling` | grill-with-docs・kickoff から呼ばれる | 問答の進め方 |
