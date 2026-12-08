@@ -1,61 +1,34 @@
-# GLOSSARY.md Format
+# 用語集の書式
 
-## Structure
+用語集は `docs/GLOSSARY.md` に 1 つだけ置く。文脈ごとに分けない。最初の言葉が決まった時点で作る。
 
-```md
-# {Context Name}
-
-{One or two sentence description of what this context is and why it exists.}
-
-## Language
-
-**Order**:
-{A one or two sentence description of the term}
-_Avoid_: Purchase, transaction
-
-**Invoice**:
-A request for payment for an **Order**, sent to its **Customer** after delivery.
-_Avoid_: Bill, payment request
-
-**Customer**:
-A person or organization that places an **Order**.
-_Avoid_: Client, buyer, account
-```
-
-## Rules
-
-- **Be opinionated.** When multiple words exist for the same concept, pick the best one and list the others under `_Avoid_`.
-- **Keep definitions tight.** One or two sentences max. Define what it IS, not what it does.
-- **Bold other glossary terms inside a definition.** When a definition mentions another term, write it as `**Order**`, and let the sentence around it say how the two relate.
-- **Only include terms specific to this project's context.** General programming concepts (timeouts, error types, utility patterns) don't belong even if the project uses them extensively. Before adding a term, ask: is this a concept unique to this context, or a general programming concept? Only the former belongs.
-- **Group terms under subheadings** when natural clusters emerge. If all terms belong to a single cohesive area, a flat list is fine.
-
-## Single vs multi-context repos
-
-**Single context (most repos):** One `GLOSSARY.md` at the repo root.
-
-**Multiple contexts:** A `GLOSSARY-MAP.md` at the repo root lists the contexts, where they live, and how they relate to each other:
+## 書式
 
 ```md
-# Glossary Map
+# {業務の名前}
 
-## Contexts
+{1〜2 文：この業務が何で、なぜあるか}
 
-- [Ordering](./src/ordering/GLOSSARY.md): receives and tracks customer orders
-- [Billing](./src/billing/GLOSSARY.md): generates invoices and processes payments
-- [Fulfillment](./src/fulfillment/GLOSSARY.md): manages warehouse picking and shipping
+## {言葉のまとまりの名前}
 
-## Relationships
+**注文**:
+{1〜2 文：その言葉が何であるか}
+_Avoid_: 購入、取引
 
-- **Ordering → Fulfillment**: Ordering emits `OrderPlaced` events; Fulfillment consumes them to start picking
-- **Fulfillment → Billing**: Fulfillment emits `ShipmentDispatched` events; Billing consumes them to generate invoices
-- **Ordering ↔ Billing**: Shared types for `CustomerId` and `Money`
+**請求書**:
+**顧客**に、**注文**の代金の支払いを求める書類。納品の後に送る。
+_Avoid_: 請求、支払い依頼
+
+**顧客**:
+**注文**をする人や組織。
+_Avoid_: クライアント、買い手、アカウント
 ```
 
-The skill infers which structure applies:
+## ルール
 
-- If `GLOSSARY-MAP.md` exists, read it to find contexts
-- If only a root `GLOSSARY.md` exists, single context
-- If neither exists, create a root `GLOSSARY.md` lazily when the first term is resolved
-
-When multiple contexts exist, infer which one the current topic relates to. If unclear, ask.
+- **1 つに決める。** 同じものを指す言葉が複数あれば、最もよいものを 1 つ選び、ほかは `_Avoid_` に並べる。
+- **定義は短くする。** 1〜2 文まで。何をするかではなく、何であるかを書く。
+- **定義の中のほかの用語は太字にする。** 定義の中でほかの用語に触れるときは `**注文**` と書き、2 つがどう関わるかを文で示す。
+- **この業務に特有の言葉だけを載せる。** 一般的な言葉は、業務でよく使っていても載せない。載せる前に「これはこの業務に特有の概念か、一般的な概念か」を問い、前者だけを載せる。
+- **まとまりごとに見出しを付ける。** 自然なまとまりができたら見出しで分ける。すべてが 1 つのまとまりなら、分けずに並べてよい。
+- **用語集は用語集だけにする。** 仕様・メモ・作り方の決めごとを書かない。作り方の細部（実装の詳細）も書かない。
