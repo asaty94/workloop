@@ -1,74 +1,75 @@
 ---
 name: domain-modeling
-description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.
+description: 業務の言葉と文書を docs/ に書く。用語集（docs/GLOSSARY.md）・ADR（docs/adr/）・仕様（docs/spec/）・道具の使い方（docs/tools/）の置き場所と書き方、成果物とフォルダ名を合わせる決まりを定める。用語を詰めるとき、用語集・ADR・仕様・道具の使い方を書く・置く・探すとき、成果物を置くフォルダを作るとき、業務で道具を使う前に使う。
 ---
 
-# Domain Modeling
+# 業務の言葉と文書
 
-Actively build and sharpen the project's domain model as you design. This is the *active* discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. (Merely *reading* `GLOSSARY.md` for vocabulary is not this skill: that's a one-line habit any skill can do. This skill is for when you're changing the model, not just consuming it.)
+業務は、計画・仕様・実装で構成する。この順に行うとは限らず、省くことも、複数を同時に行うこともある。このスキルは、業務の言葉を詰めながら、決まったことをその場で `docs/` に書く。
 
-## File structure
-
-Most repos have a single [bounded context](https://martinfowler.com/bliki/BoundedContext.html), in the DDD sense:
+## 置き場所
 
 ```
-/
-├── GLOSSARY.md
-├── docs/
-│   └── adr/
-│       ├── 0001-event-sourced-orders.md
-│       └── 0002-postgres-for-write-model.md
-└── src/
+リポジトリのルート      # 成果物：仕様をもとに作るもの。成果物のための専用のフォルダを作らない
+└── docs/
+    ├── GLOSSARY.md     # 用語集：業務で使う言葉。1 つだけ置き、文脈ごとに分けない
+    ├── adr/            # ADR：決定とその理由
+    ├── spec/           # 仕様：成果物が満たすべきこと
+    └── tools/          # 道具の使い方：業務で使うソフトウェアやサービスの使い方
 ```
 
-If a `GLOSSARY-MAP.md` exists at the root, the repo has multiple contexts. The map points to where each one lives:
+- 計画（どのように業務を進めるか）は、作業の Issue に書く。計画のためのフォルダは作らない。
+- どのファイル・フォルダも、書くことができた時点で作る。前もって作らなくてよい。
+- 同じことを複数の文書に書かない。決定とその理由は ADR に、個々の作業の目的・経緯・細かな決めごとは Issue に書く。
+
+## フォルダ名を合わせる
+
+`docs/spec/` 直下のフォルダは、成果物を置く最上位のフォルダと同じ名前にする。合わせるのは最上位の名前だけで、その下の構成はそれぞれ自由に決めてよい。
+
+例: 成果物を `技術戦略/` に置くなら、
 
 ```
-/
-├── GLOSSARY-MAP.md
-├── docs/
-│   └── adr/                          ← system-wide decisions
-├── src/
-│   ├── ordering/
-│   │   ├── GLOSSARY.md
-│   │   └── docs/adr/                 ← context-specific decisions
-│   └── billing/
-│       ├── GLOSSARY.md
-│       └── docs/adr/
+技術戦略/              # 成果物（下の構成は自由）
+docs/spec/技術戦略/    # その仕様（下の構成は自由）
 ```
 
-Create files lazily: only when you have something to write. If no `GLOSSARY.md` exists, create one when the first term is resolved. If no `docs/adr/` exists, create it when the first ADR is needed.
+- 成果物の最上位のフォルダを作る・名前を変える・移すときは、対応する `docs/spec/` 直下のフォルダも同じ名前で作る・変える・移す。逆も同じ。
+- 仕様がまだない成果物には、対応するフォルダを前もって作らなくてよい。
+- ある成果物の仕様を探すときは、最上位のフォルダと同じ名前のフォルダを `docs/spec/` の直下で見る。
+- `docs/tools/` は特定の成果物に属さないので、この決まりを当てはめない。
 
-## During the session
+## 言葉を詰める
 
-### Challenge against the glossary
+設計や作業の定義を話し合いながら、業務の言葉を詰めていく。`docs/GLOSSARY.md` を読んで言葉をそろえるだけなら、このスキルは要らない。このスキルは、言葉や決まりを変えるときに使う。
 
-When the user uses a term that conflicts with the existing language in `GLOSSARY.md`, call it out immediately. "Your glossary defines 'cancellation' as X, but you seem to mean Y. Which is it?"
+### 用語集と食い違ったら指摘する
 
-### Sharpen fuzzy language
+利用者の使う言葉が `docs/GLOSSARY.md` の定義と食い違ったら、その場で指摘する。「用語集では『取り消し』を X と定めていますが、いまは Y の意味で使っていますか。どちらですか。」
 
-When the user uses vague or overloaded terms, propose a precise canonical term. "You're saying 'account': do you mean the Customer or the User? Those are different things."
+### あいまいな言葉を詰める
 
-### Discuss concrete scenarios
+あいまいな言葉や、複数の意味で使われている言葉には、正確な言葉を提案する。「『アカウント』は、顧客と利用者のどちらですか。この 2 つは別のものです。」
 
-When domain relationships are being discussed, stress-test them with specific scenarios. Invent scenarios that probe edge cases and force the user to be precise about the boundaries between concepts.
+### 具体的な場面で確かめる
 
-### Cross-reference with code
+言葉どうしの関係を話しているときは、具体的な場面を作って確かめる。境目を突く場面を考え、概念どうしの境目を利用者にはっきりさせてもらう。
 
-When the user states how something works, check whether the code agrees. If you find a contradiction, surface it: "Your code cancels entire Orders, but you just said partial cancellation is possible. Which is right?"
+### 成果物と照らし合わせる
 
-### Update GLOSSARY.md inline
+利用者が「こうなっている」と言ったら、成果物がそのとおりかを確かめる。食い違いがあれば示す。「成果物では注文を丸ごと取り消していますが、いまは一部だけ取り消せると言いました。どちらが正しいですか。」
 
-When a term is resolved, update `GLOSSARY.md` right there. Don't batch these up: capture them as they happen. Use the format in [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md).
+## その場で書く
 
-`GLOSSARY.md` should be totally devoid of implementation details. Do not treat `GLOSSARY.md` as a spec, a scratch pad, or a repository for implementation decisions. It is a glossary and nothing else.
+ためずに、決まった時点で書く。
 
-### Offer ADRs sparingly
+- **用語集**：言葉が決まったら、`docs/GLOSSARY.md` をその場で直す。書式とルールは [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md)。
+- **ADR**：次の 3 つがそろったときだけ、ADR を書くよう提案する。1 つでも欠けたら書かない。書式とルールは [ADR-FORMAT.md](./ADR-FORMAT.md)。
+  1. **戻しにくい**：後で考えを変えると、相応の手間がかかる
+  2. **事情を知らないと意外**：後から読んだ人が「なぜこうしたのか」と思う
+  3. **本当に選んだ**：ほかに取りうる案があり、理由があって 1 つを選んだ
+- **仕様**：成果物が満たすべきことが決まったら、`docs/spec/` に書く。書式とルールは [SPEC-FORMAT.md](./SPEC-FORMAT.md)。
+- **道具の使い方**：業務で使う道具の使い方が決まったとき、あるいは利用者が説明したときに、`docs/tools/` に書く。書式とルールは [TOOLS-FORMAT.md](./TOOLS-FORMAT.md)。
 
-Only offer to create an ADR when all three are true:
+## 道具を使う前に読む
 
-1. **Hard to reverse**: the cost of changing your mind later is meaningful
-2. **Surprising without context**: a future reader will wonder "why did they do it this way?"
-3. **The result of a real trade-off**: there were genuine alternatives and you picked one for specific reasons
-
-If any of the three is missing, skip the ADR. Use the format in [ADR-FORMAT.md](./ADR-FORMAT.md).
+業務で道具を使う前に、`docs/tools/` にその道具のファイルがあれば読み、そこに書かれた使い方に従う。
