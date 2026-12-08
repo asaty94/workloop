@@ -1,50 +1,48 @@
-# ADR Format
+# ADR の書式
 
-ADRs live in `docs/adr/` and use sequential numbering: `0001-slug.md`, `0002-slug.md`, etc.
+ADR は `docs/adr/` に置き、通し番号を付ける：`0001-slug.md`、`0002-slug.md` のように。`docs/adr/` は、最初の ADR を書く時点で作る。
 
-Create the `docs/adr/` directory lazily: only when the first ADR is needed.
-
-## Template
+## 書式
 
 ```md
-# {Short title of the decision}
+# {決定の短い題}
 
-{1-3 sentences: what's the context, what did we decide, and why.}
+{1〜3 文：どういう状況で、何を決め、なぜそうしたか}
 ```
 
-That's it. An ADR can be a single paragraph. The value is in recording *that* a decision was made and *why*, not in filling out sections.
+これだけでよい。1 段落で済む ADR もある。値打ちは、決定があったことと、その理由を残すことにあり、節を埋めることにはない。
 
-## Optional sections
+## 任意の節
 
-Only include these when they add genuine value. Most ADRs won't need them.
+本当に役立つときだけ足す。ほとんどの ADR には要らない。
 
-- **Considered Options**: only when the rejected alternatives are worth remembering
-- **Consequences**: only when non-obvious downstream effects need to be called out
+- **検討した案**：採らなかった案を覚えておく価値があるときだけ
+- **結果**：決定から先に、見えにくい影響があるときだけ
 
-## When a decision changes
+## 決定が変わったとき
 
-The code says _what_ the app does, and stays the source of truth for it. An ADR adds _why_. When the code moves on from an ADR, write a new ADR for the new decision, list the old approach in its Considered Options ("we did this, and dropped it, because..."), and delete the old ADR. Git keeps it. Also delete any ADR that fails the bar below.
+成果物が何をするかは、成果物そのものが正とする。ADR は、なぜそうしたかを足すもの。成果物が ADR から離れたら、新しい決定の ADR を書き、古いやり方をその「検討した案」に挙げ（「こうしていたが、〜のためにやめた」）、古い ADR は消す。Git に残る。下の条件を満たさない ADR も消す。
 
-## Numbering
+## 番号の付け方
 
-Scan `docs/adr/` for the highest existing number and increment by one.
+`docs/adr/` の中で最も大きい番号を探し、1 を足す。
 
-## When to offer an ADR
+## ADR を提案するとき
 
-All three of these must be true:
+次の 3 つがすべてそろったときだけ提案する。
 
-1. **Hard to reverse**: the cost of changing your mind later is meaningful
-2. **Surprising without context**: a future reader will look at the code and wonder "why on earth did they do it this way?"
-3. **The result of a real trade-off**: there were genuine alternatives and you picked one for specific reasons
+1. **戻しにくい**：後で考えを変えると、相応の手間がかかる
+2. **事情を知らないと意外**：後から成果物を見た人が「なぜこんなやり方を」と思う
+3. **本当に選んだ**：ほかに取りうる案があり、理由があって 1 つを選んだ
 
-If a decision is easy to reverse, skip it: you'll just reverse it. If it's not surprising, nobody will wonder why. If there was no real alternative, there's nothing to record beyond "we did the obvious thing."
+戻しやすい決定なら書かない。戻せばよい。意外でなければ、誰も理由を気にしない。ほかに案がなかったなら、「当たり前のことをした」以上に残すことはない。
 
-### What qualifies
+### 当てはまるもの
 
-- **Architectural shape.** "We're using a monorepo." "The write model is event-sourced, the read model is projected into Postgres."
-- **Integration patterns between contexts.** "Ordering and Billing communicate via domain events, not synchronous HTTP."
-- **Technology choices that carry lock-in.** Database, message bus, auth provider, deployment target. Not every library: just the ones that would take a quarter to swap out.
-- **Boundary and scope decisions.** "Customer data is owned by the Customer context; other contexts reference it by ID only." The explicit no-s are as valuable as the yes-s.
-- **Deliberate deviations from the obvious path.** "We're using manual SQL instead of an ORM because X." Anything where a reasonable reader would assume the opposite. These stop the next engineer from "fixing" something that was deliberate.
-- **Constraints not visible in the code.** "We can't use AWS because of compliance requirements." "Response times must be under 200ms because of the partner API contract."
-- **Rejected alternatives when the rejection is non-obvious.** If you considered GraphQL and picked REST for subtle reasons, record it; otherwise someone will suggest GraphQL again in six months.
+- **全体の形。**「1 つのリポジトリにまとめる」「本は章ごとに別のファイルにする」
+- **まとまりどうしのつなぎ方。**「注文と請求は、互いを直接呼ばずにできごとを通して伝える」
+- **乗り換えにくい道具やサービスの選択。** 乗り換えに何か月もかかるものだけ。小さな道具は含めない。
+- **範囲と境目の決定。**「顧客の情報は顧客のまとまりが持ち、ほかは ID で参照するだけにする」。やらないと決めたことも、やると決めたことと同じくらい値打ちがある。
+- **当たり前の道からわざと外れたこと。** 読む人が逆を想定しそうなもの。後の人がわざとだったものを「直して」しまうのを防ぐ。
+- **成果物から見えない制約。**「法令上、この地域のサービスは使えない」「取引先との約束で、応答は 200ms 以内にする」
+- **採らなかった理由が見えにくい案。** 微妙な理由で退けた案は残す。残さないと、半年後に同じ案がまた出てくる。

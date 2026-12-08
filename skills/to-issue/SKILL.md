@@ -11,7 +11,7 @@ disable-model-invocation: true
 - 作業とは、1 つの Issue で扱い、単独で完了を確かめられる仕事のまとまりである。計画・仕様・成果物のどれを作る・変えるものでもよい。1 つの Issue は 1 つの作業を表す。
 - 聞き取りはしない。すでに決まったことをまとめる。Issue に書くのは利用者が決めたことだけで、利用者が言っていないことを書き足さない。
 - まだ決まっていないことが多く、まとめられないときは、Issue を作らずに、先に `/workloop:grill-with-docs` で詰めるよう利用者に案内する。
-- 仕様そのものは Issue にしない。仕様は `specification/` に置く（`directory-structure` スキルの決まり）。
+- 仕様そのものは Issue にしない。仕様は `docs/spec/` に置く（`domain-modeling` スキルの決まり）。
 
 ## 手順
 
@@ -19,7 +19,7 @@ disable-model-invocation: true
 
 - 引数に Issue の番号・URL を渡されたら、`gh issue view <番号> --json number,title,body,comments` で本文とコメントを読む。
 - 何も渡されなければ、これまでの会話から作る。
-- 成果物の現状を必要なだけ見る。言葉はリポジトリの `GLOSSARY.md` にそろえ、関わる範囲の ADR（`docs/adr/`）に反しないようにする。どちらもなければ気にしなくてよい。
+- 成果物の現状を必要なだけ見る。言葉はリポジトリの `docs/GLOSSARY.md` にそろえ、関わる範囲の ADR（`docs/adr/`）に反しないようにする。どちらもなければ気にしなくてよい。
 
 ### 2. 作業に分ける
 
