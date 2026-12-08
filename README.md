@@ -53,7 +53,7 @@ skills/prototype/        プロトタイプ（RUN.md：動かして確かめる�
 skills/to-issue/         作業の Issue を作る（ISSUE.md：Issue のひな形）
 skills/grill-with-docs/  grilling と domain-modeling を呼び出す
 skills/grilling/         問答の進め方
-skills/domain-modeling/  docs/ の置き場所と書き方（GLOSSARY-FORMAT.md、ADR-FORMAT.md、SPEC-FORMAT.md、TOOLS-FORMAT.md）
+skills/domain-modeling/  docs/ の置き場所と書き方（GLOSSARY-FORMAT.md、ADR-FORMAT.md、TOOLS-FORMAT.md）
 ```
 
 ## 作業対象リポジトリ側に置くとよいもの
@@ -83,7 +83,7 @@ AI は、`to-issue` スキルの `ISSUE.md` のひな形で Issue を書きま�
 - 以前あった `directory-structure` スキル（計画・仕様・成果物の置き場所）を統合し、日本語で書き直しました。
 - 文書を `docs/` にまとめました。用語集は `docs/GLOSSARY.md` に 1 つだけ置き、`GLOSSARY-MAP.md` で文脈ごとに分ける仕組みは除きました。
 - 計画のフォルダ（`plan/`）はなくし、計画は作業の Issue に書くことにしました。仕様は `specification/` から `docs/spec/` に移し、成果物と最上位のフォルダ名を合わせる決まりは残しました。
-- 仕様の書式（`SPEC-FORMAT.md`）と、道具の使い方を `docs/tools/` に書く書式（`TOOLS-FORMAT.md`）を足しました。
+- 仕様を書くときの決まりと、道具の使い方を `docs/tools/` に書く書式（`TOOLS-FORMAT.md`）を足しました。仕様の構成は決めていません。
 - 用語を詰める進め方と、ADR を書く 3 つの条件は変えていません。名前も、`grill-with-docs` から呼ばれるため `domain-modeling` のままです。
 
 `skills/prototype/` は、[mattpocock/skills](https://github.com/mattpocock/skills) のコミット [`f72828b`](https://github.com/mattpocock/skills/tree/f72828b1963140a33111a18bb3c4c64ebac305bc) の `skills/engineering/prototype` を改変したものです。元の MIT License（Copyright (c) 2026 Matt Pocock）を `skills/prototype/LICENSE` に置いています。
