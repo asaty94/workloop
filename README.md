@@ -1,6 +1,6 @@
 # workloop
 
-計画・仕様・実装で構成する業務と、定義から完了処理までの作業の進め方を、Claude Code に守らせるプラグインです。
+仕様・実装で構成する業務と、定義から完了処理までの作業の進め方を、Claude Code に守らせるプラグインです。
 
 ## インストール
 
@@ -41,7 +41,7 @@ Claude Code で、次の 2 つを別々に送ります。
 | スキル | 呼び出し | 役割 |
 |---|---|---|
 | `prototype` | 話し合うだけでは決められない問いがあるときに自動的に使われる。`/workloop:prototype` でも呼び出せる | プロトタイプ（試作）で問いに答えを出し、答えを成果物に取り込み、プロトタイプは main にマージしない `prototype/<名前>` ブランチに残す |
-| `to-issue` | 人が `/workloop:to-issue` で呼び出す（AI からは呼べない） | 会話・計画・仕様を作業の Issue（概要・要件・対象外）にまとめて GitHub に作る。大きければ複数の作業に分け、依存を紐付ける |
+| `to-issue` | 人が `/workloop:to-issue` で呼び出す（AI からは呼べない） | 会話・仕様を作業の Issue（概要・要件・対象外）にまとめて GitHub に作る。大きければ複数の作業に分け、依存を紐付ける |
 | `execute` | 人が `/workloop:execute` で呼び出す（AI からは呼べない） | 会話で決まった作業か作業の Issue を、要件ごとに確かめながら行い、現在のブランチにコミットし、新しいコンテキストで見直して直す。決まったことは作り直さない |
 | `wait-what` | 人が `/workloop:wait-what` で呼び出す（AI からは呼べない） | 直前の説明が分からなかったときに、前提を補い、平易な日本語と用語集の言葉で言い直させる |
 | `grill-with-docs` | 人が `/workloop:grill-with-docs` で呼び出す（AI からは呼べない） | 作業の定義を問答で詰め、用語集（`docs/GLOSSARY.md`）と ADR（`docs/adr/`）などを書く |
@@ -82,9 +82,9 @@ AI は、`to-issue` スキルの `ISSUE.md` のひな形で Issue を書きま�
 
 `skills/domain-modeling/` は、[mattpocock/skills](https://github.com/mattpocock/skills) のコミット [`72188b2`](https://github.com/mattpocock/skills/tree/72188b29f453b07d5759c56e303e1542cb1cea92) の `skills/engineering/domain-modeling` を改変したものです。元の MIT License（Copyright (c) 2026 Matt Pocock）を `skills/domain-modeling/LICENSE` に置いています。
 
-- 以前あった `directory-structure` スキル（計画・仕様・成果物の置き場所）を統合し、日本語で書き直しました。
+- 以前あった `directory-structure` スキル（仕様・成果物の置き場所）を統合し、日本語で書き直しました。
 - 文書を `docs/` にまとめました。用語集は `docs/GLOSSARY.md` に 1 つだけ置き、`GLOSSARY-MAP.md` で文脈ごとに分ける仕組みは除きました。
-- 計画のフォルダ（`plan/`）はなくし、計画は作業の Issue に書くことにしました。仕様は `specification/` から `docs/spec/` に移し、成果物と最上位のフォルダ名を合わせる決まりは残しました。
+- 仕様は `specification/` から `docs/spec/` に移し、成果物と最上位のフォルダ名を合わせる決まりは残しました。
 - 仕様を書くときの決まりと、道具の使い方を `docs/tools/` に書く書式（`TOOLS-FORMAT.md`）を足しました。仕様の構成は決めていません。
 - 用語を詰める進め方と、ADR を書く 3 つの条件は変えていません。名前も、`grill-with-docs` から呼ばれるため `domain-modeling` のままです。
 
