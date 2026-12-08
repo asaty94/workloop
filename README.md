@@ -36,22 +36,24 @@ Claude Code で、次の 2 つを別々に送ります。
 
 ## 中身
 
-スキルは次の 6 つです。
+スキルは次の 7 つです。
 
 | スキル | 呼び出し | 役割 |
 |---|---|---|
 | `directory-structure` | 計画・仕様の文書や成果物のフォルダを扱うときに自動的に使われる | `plan/`・`specification/`・`GLOSSARY.md`・`docs/adr/` の置き場所と、成果物と最上位のフォルダ名を合わせる決まり |
 | `prototype` | 話し合うだけでは決められない問いがあるときに自動的に使われる。`/workloop:prototype` でも呼び出せる | プロトタイプ（試作）で問いに答えを出し、答えを成果物に取り込み、プロトタイプは main にマージしない `prototype/<名前>` ブランチに残す |
-| `to-issue` | 人が `/workloop:to-issue` で呼び出す（AI からは呼べない） | 会話・計画・仕様を作業の Issue（概要・要件・対象外）にまとめて GitHub に作る。大きければ複数の作業に分け、依存を紐付ける |
+| `kickoff` | 人が `/workloop:kickoff` で呼び出す（AI からは呼べない） | 作業の目的と進め方を grill-with-docs と同じ問答で詰め、すぐに実行するか、`to-issue` で Issue にして後で取り組むかを利用者に選んでもらう。Issue から始めたときは、そのまま実行する |
+| `to-issue` | 人が `/workloop:to-issue` で呼び出すか、`kickoff` で「Issue にする」を選んだときに使われる | 会話・計画・仕様を作業の Issue（概要・要件・対象外）にまとめて GitHub に作る。大きければ複数の作業に分け、依存を紐付ける |
 | `grill-with-docs` | 人が `/workloop:grill-with-docs` で呼び出す（AI からは呼べない） | 作業の定義を問答で詰め、用語集（`GLOSSARY.md`）と ADR（`docs/adr/`）を書く |
-| `grilling` | grill-with-docs から呼ばれる | 問答の進め方 |
-| `domain-modeling` | grill-with-docs から呼ばれる | 用語集と ADR の書き方 |
+| `grilling` | grill-with-docs・kickoff から呼ばれる | 問答の進め方 |
+| `domain-modeling` | grill-with-docs・kickoff から呼ばれる | 用語集と ADR の書き方 |
 
 `grill-with-docs`・`grilling`・`domain-modeling` は、Matt Pocock の [mattpocock/skills](https://github.com/mattpocock/skills) を改変せずに同梱したものです（後述）。
 
 ```
 skills/directory-structure/  計画・仕様・成果物の置き場所
 skills/prototype/        プロトタイプ（RUN.md：動かして確かめる型、COMPARE.md：並べて比べる型）
+skills/kickoff/          作業を始める（問答で詰め、すぐに実行するか Issue にするかを選ぶ）
 skills/to-issue/         作業の Issue を作る（ISSUE.md：Issue のひな形）
 skills/grill-with-docs/  grilling と domain-modeling を呼び出す
 skills/grilling/         問答の進め方
@@ -62,7 +64,7 @@ skills/domain-modeling/  用語集・ADR の書き方（GLOSSARY-FORMAT.md、ADR
 
 スキルは、作業対象リポジトリにある `specification/work/` の「レビュー項目の例」を参照します。なくても動きます。
 
-`GLOSSARY.md` と `docs/adr/` は、grill-with-docs が必要になった時点で作ります。前もって用意する必要はありません。
+`GLOSSARY.md` と `docs/adr/` は、grill-with-docs や kickoff が必要になった時点で作ります。前もって用意する必要はありません。
 
 ### Issue のテンプレート（任意）
 
@@ -94,6 +96,7 @@ AI は、`to-issue` スキルの `ISSUE.md` のひな形で Issue を書きま�
 - to-tickets からは、作業を単独で完了を確かめられる単位に分け、下書きを利用者に承認させてから、依存先から順に作る流れを取りました。分け方の決まりは成果物の種類を問わない形に一般化し、expand–contract は持ち込んでいません。
 - Issue の見出しを、概要・要件・対象外の 3 つに固定しました。依存と親子関係は見出しにせず、GitHub の機能で紐付けます。
 - 対象は GitHub だけにし、ラベル（`ready-for-agent` など）は付けません。
+- `kickoff` から呼び出せるように、AI からも呼べるスキルにしました。Issue にするのは、利用者がそう決めたときだけです。
 
 ## 更新の配り方
 
