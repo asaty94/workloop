@@ -36,12 +36,13 @@ Claude Code で、次の 2 つを別々に送ります。
 
 ## 中身
 
-スキルは次の 6 つです。
+スキルは次の 7 つです。
 
 | スキル | 呼び出し | 役割 |
 |---|---|---|
 | `prototype` | 話し合うだけでは決められない問いがあるときに自動的に使われる。`/workloop:prototype` でも呼び出せる | プロトタイプ（試作）で問いに答えを出し、答えを成果物に取り込み、プロトタイプは main にマージしない `prototype/<名前>` ブランチに残す |
 | `to-issue` | 人が `/workloop:to-issue` で呼び出す（AI からは呼べない） | 会話・計画・仕様を作業の Issue（概要・要件・対象外）にまとめて GitHub に作る。大きければ複数の作業に分け、依存を紐付ける |
+| `execute` | 人が `/workloop:execute` で呼び出す（AI からは呼べない） | 会話で決まった作業か作業の Issue を、要件ごとに確かめながら行い、現在のブランチにコミットし、新しいコンテキストで見直して直す。決まったことは作り直さない |
 | `wait-what` | 人が `/workloop:wait-what` で呼び出す（AI からは呼べない） | 直前の説明が分からなかったときに、前提を補い、平易な日本語と用語集の言葉で言い直させる |
 | `grill-with-docs` | 人が `/workloop:grill-with-docs` で呼び出す（AI からは呼べない） | 作業の定義を問答で詰め、用語集（`docs/GLOSSARY.md`）と ADR（`docs/adr/`）などを書く |
 | `grilling` | grill-with-docs から呼ばれる | 問答の進め方 |
@@ -52,6 +53,7 @@ Claude Code で、次の 2 つを別々に送ります。
 ```
 skills/prototype/        プロトタイプ（RUN.md：動かして確かめる型、COMPARE.md：並べて比べる型）
 skills/to-issue/         作業の Issue を作る（ISSUE.md：Issue のひな形）
+skills/execute/          作業を実行する
 skills/wait-what/        分からなかった説明を言い直させる
 skills/grill-with-docs/  grilling と domain-modeling を呼び出す
 skills/grilling/         問答の進め方
@@ -59,8 +61,6 @@ skills/domain-modeling/  docs/ の置き場所と書き方（GLOSSARY-FORMAT.md�
 ```
 
 ## 作業対象リポジトリ側に置くとよいもの
-
-スキルは、作業対象リポジトリにある `docs/spec/work/` の「レビュー項目の例」を参照します。なくても動きます。
 
 `docs/` 配下（`GLOSSARY.md`・`adr/`・`spec/`・`tools/`）は、必要になった時点でスキルが作ります。前もって用意する必要はありません。
 
@@ -110,6 +110,15 @@ AI は、`to-issue` スキルの `ISSUE.md` のひな形で Issue を書きま�
 - 公用文の決まりが扱っていない、AI の日本語に特有のくせ（英語の直訳、たとえ、作った言葉）を使わないよう書き足しました。[nanaism/yomiyasu](https://github.com/nanaism/yomiyasu) の整理を参考にしています。
 - 用語集は `domain-modeling` の決まりに合わせて `docs/GLOSSARY.md` 1 つだけを見るようにし、`GLOSSARY-MAP.md` への言及を除きました。
 - mattpocock-skills プラグインも入れていると `wait-what` が 2 つ並びます。workloop と一緒に使うときは `workloop:wait-what` を使ってください。
+
+`skills/execute/` は、[mattpocock/skills](https://github.com/mattpocock/skills) のコミット [`9169c92`](https://github.com/mattpocock/skills/tree/9169c92c5e536f285f006f878095963b4afc675e) の `skills/engineering/implement` を改変したものです。元の MIT License（Copyright (c) 2026 Matt Pocock）を `skills/execute/LICENSE` に置いています。
+
+- 元はプログラムを書く作業だけを扱っていたので、会話で決まった作業か作業の Issue を、種類を問わず行う形に書き換え、名前を `execute` にしました。
+- 元の「合意した接点（seam）で tdd を使う」は、「要件ごとに、外から見て分かる確かめ方を先に決め、少しずつ進めては確かめる」に一般化しました。tdd スキルは呼びません。
+- 元の「型検査と単体のテストをこまめに、全体のテストを最後に 1 回」は、「自動の確かめがあれば、手早いものはこまめに、全体を通すものは最後に 1 回」に一般化しました。
+- 元の「code-review スキルで見直す」は、「新しいコンテキストのサブエージェント 2 つ（要件の観点、決まりの観点）で見直す」に置き換えました。
+- 元の考え方（決まったことを作り直さない、渡された Issue のタイトルを示してから始める、現在のブランチにコミットしてから見直し、直した分を重ねてコミットする、push と PR はしない、Issue は閉じない）は変えていません。
+- 次のことを加えました。既定のブランチにいるときや作業と関係のない変更が残っているときは始める前に確かめる、サブ Issue があればまとめて行わない、満たせない要件があれば止めて聞く、この作業で変えたファイルだけをコミットする、Issue が自動で閉じる言葉を書かない、見直しの指摘でも決まったことは変えない、要件ごとの確かめ方を報告する、最後に `/ship` を案内する。
 
 ## 更新の配り方
 
