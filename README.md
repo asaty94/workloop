@@ -36,12 +36,13 @@ Claude Code で、次の 2 つを別々に送ります。
 
 ## 中身
 
-スキルは次の 5 つです。
+スキルは次の 6 つです。
 
 | スキル | 呼び出し | 役割 |
 |---|---|---|
 | `prototype` | 話し合うだけでは決められない問いがあるときに自動的に使われる。`/workloop:prototype` でも呼び出せる | プロトタイプ（試作）で問いに答えを出し、答えを成果物に取り込み、プロトタイプは main にマージしない `prototype/<名前>` ブランチに残す |
 | `to-issue` | 人が `/workloop:to-issue` で呼び出す（AI からは呼べない） | 会話・計画・仕様を作業の Issue（概要・要件・対象外）にまとめて GitHub に作る。大きければ複数の作業に分け、依存を紐付ける |
+| `wait-what` | 人が `/workloop:wait-what` で呼び出す（AI からは呼べない） | 直前の説明が分からなかったときに、前提を補い、平易な日本語と用語集の言葉で言い直させる |
 | `grill-with-docs` | 人が `/workloop:grill-with-docs` で呼び出す（AI からは呼べない） | 作業の定義を問答で詰め、用語集（`docs/GLOSSARY.md`）と ADR（`docs/adr/`）などを書く |
 | `grilling` | grill-with-docs から呼ばれる | 問答の進め方 |
 | `domain-modeling` | 用語集・ADR・仕様・道具の使い方を扱うときや、成果物のフォルダを作るときに自動的に使われる。grill-with-docs からも呼ばれる | `docs/` 配下（`GLOSSARY.md`・`adr/`・`spec/`・`tools/`）の置き場所と書き方、成果物と `docs/spec/` 直下のフォルダ名を合わせる決まり |
@@ -51,6 +52,7 @@ Claude Code で、次の 2 つを別々に送ります。
 ```
 skills/prototype/        プロトタイプ（RUN.md：動かして確かめる型、COMPARE.md：並べて比べる型）
 skills/to-issue/         作業の Issue を作る（ISSUE.md：Issue のひな形）
+skills/wait-what/        分からなかった説明を言い直させる
 skills/grill-with-docs/  grilling と domain-modeling を呼び出す
 skills/grilling/         問答の進め方
 skills/domain-modeling/  docs/ の置き場所と書き方（GLOSSARY-FORMAT.md、ADR-FORMAT.md、TOOLS-FORMAT.md）
@@ -100,6 +102,14 @@ AI は、`to-issue` スキルの `ISSUE.md` のひな形で Issue を書きま�
 - to-tickets からは、作業を単独で完了を確かめられる単位に分け、下書きを利用者に承認させてから、依存先から順に作る流れを取りました。分け方の決まりは成果物の種類を問わない形に一般化し、expand–contract は持ち込んでいません。
 - Issue の見出しを、概要・要件・対象外の 3 つに固定しました。依存と親子関係は見出しにせず、GitHub の機能で紐付けます。
 - 対象は GitHub だけにし、ラベル（`ready-for-agent` など）は付けません。
+
+`skills/wait-what/` は、[mattpocock/skills](https://github.com/mattpocock/skills) のコミット [`9169c92`](https://github.com/mattpocock/skills/tree/9169c92c5e536f285f006f878095963b4afc675e) の `skills/productivity/wait-what` を改変したものです。元の MIT License（Copyright (c) 2026 Matt Pocock）を `skills/wait-what/LICENSE` に置いています。
+
+- 本文を日本語にしました。「簡潔に」と出力に注文するのではなく、「待って、ついていけなくなった」と聞き手の状態を伝える考え方と、本文を短く保つ考え方は変えていません。
+- 文体の指定を、英語向けの ASD-STE100（簡略技術英語）から、文化審議会の「公用文作成の考え方」（2022 年）の文の書き方に置き換えました。日本語には ASD-STE100 にあたる制限言語の規格がなく、その中で文の決まり（一文を短くする、一文の論点は一つにする、主語と述語の関係が分かるようにする、受け身や二重否定をむやみに使わない）が最も近く、名前だけで AI に思い出させられるためです。
+- 公用文の決まりが扱っていない、AI の日本語に特有のくせ（英語の直訳、たとえ、作った言葉）を使わないよう書き足しました。[nanaism/yomiyasu](https://github.com/nanaism/yomiyasu) の整理を参考にしています。
+- 用語集は `domain-modeling` の決まりに合わせて `docs/GLOSSARY.md` 1 つだけを見るようにし、`GLOSSARY-MAP.md` への言及を除きました。
+- mattpocock-skills プラグインも入れていると `wait-what` が 2 つ並びます。workloop と一緒に使うときは `workloop:wait-what` を使ってください。
 
 ## 更新の配り方
 
