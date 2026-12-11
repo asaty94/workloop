@@ -1,6 +1,6 @@
 ---
 name: to-epic
-description: 複数の作業の Issue を、新しく作るエピック（親の Issue）のサブ Issue としてまとめる。to-issue で作業を複数作った後に使う。エピックそのものは作業ではない。
+description: 複数の作業の Issue を、新しく作るエピックのサブ Issue としてまとめる。to-issue で作業を複数作った後に使う。エピックそのものは作業ではない。
 disable-model-invocation: true
 ---
 
@@ -18,7 +18,7 @@ disable-model-invocation: true
 ### 1. まとめる Issue を決める
 
 - 最初に `gh repo view --json nameWithOwner` で、エピックを作るリポジトリを確かめる。利用者のリポジトリでなさそうなら、作る前に確認する。
-- 引数に Issue の番号・URL を渡されたら、それをまとめる対象にする。
+- 引数に Issue の番号・URL を渡されたら、それをまとめる対象にする。URL を渡されたら、その URL の `<owner>/<repo>` を、エピックを作るリポジトリと比べる。違えば、番号だけを取り出して読み替えず、手順 2 の「別のリポジトリの Issue がある」として扱う。
 - 何も渡されなければ、これまでの会話の中で作った作業の Issue（`to-issue` で作ったものなど）を対象にする。会話に見当たらなければ、止めて利用者に番号を聞く。
 - 対象の Issue をそれぞれ `gh issue view <番号> -R <owner>/<repo> --json number,title,body,state,url` で読む。
 - 親とサブ Issue を `gh api repos/<owner>/<repo>/issues/<番号>/parent` と `gh api repos/<owner>/<repo>/issues/<番号>/sub_issues` で調べる。
