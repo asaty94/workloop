@@ -81,4 +81,4 @@ disable-model-invocation: true
 
 Issue は閉じず、本文のチェックボックスも書き換えない。作業を終えたと判断し、Issue を閉じるのは利用者である。
 
-最後に、push と PR の作成は `/ship` で行えると添える。
+最後に、push と PR の作成は `/workloop:to-pr` で行えると添える。
