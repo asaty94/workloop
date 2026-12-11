@@ -18,6 +18,7 @@ Claude Code で、次の 2 つを別々に送ります。
 ### 人が呼び出すもの
 
 - [to-issue](./skills/to-issue/SKILL.md)：会話・仕様を、作業の Issue にまとめて GitHub に作る。
+- [to-epic](./skills/to-epic/SKILL.md)：to-issue で作った複数の作業の Issue を、エピック（親の Issue）にまとめる。
 - [execute](./skills/execute/SKILL.md)：会話で決まった作業、または作業の Issue を、要件ごとに確かめながら行い、コミットする。
 - [to-pr](./skills/to-pr/SKILL.md)：execute でコミットした作業を push し、PR を作る。
 - [retro](./skills/retro/SKILL.md)：セッションを振り返り、次の作業がうまく進むように環境の直し方を提案する。
