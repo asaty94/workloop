@@ -21,7 +21,7 @@ disable-model-invocation: true
 - Issue の親とサブ Issue を `gh api repos/<owner>/<repo>/issues/<番号>/parent` と `gh api repos/<owner>/<repo>/issues/<番号>/sub_issues` で調べる。サブ Issue があれば、始めずに、サブ Issue ごとに呼び出すよう利用者に案内する。親の Issue があれば、それも読む。
   - `/sub_issues` は、サブ Issue がなければ空の一覧を返す。これが失敗したら、親とサブ Issue を確かめられないので、止めて利用者に伝える。
   - `/sub_issues` が成功していれば、`/parent` の 404 は親がないという意味なので、そのまま進める。
-- Issue が参照している仕様があれば、それも読む。仕様は、成果物と同じ名前のフォルダを `docs/spec/` の直下で探す（`domain-modeling` スキルの決まり）。
+- Issue が参照している仕様があれば、それも読む。仕様は、成果物と同じ名前のフォルダを `docs/` の直下で探す（`domain-modeling` スキルの決まり）。
 - 何も渡されなければ、これまでの会話で決まったことを作業として扱う。何をするかを利用者に一度だけ短く示してから始める。
 - 言葉はリポジトリの `docs/GLOSSARY.md` にそろえ、関わる範囲の ADR（`docs/adr/`）に反しないようにする。どちらもなければ気にしなくてよい。
 - 現在のブランチを確かめる。この手順はブランチを作らず、現在のブランチにコミットする。リポジトリの既定のブランチ（main・master など。`gh repo view --json defaultBranchRef` で分かる）にいるときは、始める前に利用者に確かめる。
