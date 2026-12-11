@@ -19,7 +19,7 @@ Claude Code で、次の 2 つを別々に送ります。
 
 - [to-issue](./skills/to-issue/SKILL.md)：会話・仕様を、作業の Issue にまとめて GitHub に作る。
 - [execute](./skills/execute/SKILL.md)：会話で決まった作業、または作業の Issue を、要件ごとに確かめながら行い、コミットする。
-- [to-pr](./skills/to-pr/SKILL.md)：execute でコミットした作業を push し、PR を作る。
+- [to-pr](./skills/to-pr/SKILL.md)：execute でコミットした作業のうち、合意から外れたところだけを PR の前に問い、片づいたら push して PR（概要・変更）を作る。
 - [retro](./skills/retro/SKILL.md)：セッションを振り返り、次の作業がうまく進むように環境の直し方を提案する。
 - [wait-what](./skills/wait-what/SKILL.md)：分からなかった説明を、前提から平易に言い直させる。
 - [grill-with-docs](./skills/grill-with-docs/SKILL.md)：問答で作業の定義を詰めながら、用語集・ADR・仕様を書く。
