@@ -57,7 +57,7 @@ Issue 1 件ごとに、新しいコンテキストのサブエージェントを
 
 ### 4. 手のかかるものから 1 件ずつ片づける
 
-一覧の上から 1 件ずつ片づける。1 件を終えてから次へ進む。
+一覧の上から 1 件ずつ片づける。承認を得たら、次の Issue へ進む前に、手順 5 のとおりに GitHub に反映する。1 件を反映し終えてから次へ進む。
 
 **どの Issue も、書き直す・閉じる・紐付けを変える前に、その Issue の下書きを見せて承認を得る。** 下書きには、新しい本文・残すコメント・閉じるかどうか・紐付けの変更を、するものだけ並べる。承認を得るまで直す。承認を得る前に GitHub を変えない。
 
@@ -65,19 +65,19 @@ Issue 1 件ごとに、新しいコンテキストのサブエージェントを
 
 - **利用者に問う**
   - 前提が崩れているなら、何がどう崩れたかを示し、閉じるか詰め直すかを聞く。閉じるなら、理由をコメントに書いて閉じる下書きを作る（`--reason "not planned"`）。詰め直すなら、決まっていないことの問答に進む。
-  - 決まっていないことが多いとき（詰め直すと決まったときも含む）は、`/workloop:grill-with-docs` と同じ問答をその場で行う。Skill ツールで `grilling` と `domain-modeling` を呼び、それに従って詰める。詰め終えたら、作業の Issue の形に書き直す下書きを作る。
+  - 決まっていないことが多いとき（詰め直すと決まったときも含む）は、`/workloop:grill-with-docs` と同じ問答をその場で行う。`grilling` と `domain-modeling` のスキルを呼び、それに従って詰める。詰め終えたら、作業の Issue の形に書き直す下書きを作る。
 - **書き直す**：サブエージェントが出した本文の案をもとに下書きを作る。中身を変えてよいのは、一部だけできているときに、できた要件を外すことだけである。言葉や前提がずれているとき・形を直すときは、何を満たせば完了かを変えない。
 - **閉じる**：何がどこでできているかを書いたコメントの下書きを作る（`--reason completed`）。
 - **そのまま**：紐付けを直す案があるときだけ、その下書きを見せる。なければ何もしない。
 
 1 件を片づけたことで、ほかの Issue の判定や紐付けの案が変わるときは（閉じた Issue に依存していた、など）、その Issue の番になったときに見直してから下書きを作る。
 
-### 5. GitHub に反映する
+### 5. GitHub に反映する（1 件ごと）
 
-承認を得た下書きだけを反映する。本文やコメントは `mktemp` の一時ファイルに書いて渡す。
+承認を得た下書きだけを反映する。本文やコメントは `mktemp` の一時ファイルに書いて渡す。言葉はリポジトリの `docs/GLOSSARY.md` にそろえ、関わる範囲の ADR（`docs/adr/`）に反しないようにする。どちらもなければ気にしなくてよい。
 
 - **書き直す**：本文をそのまま置き換える（`gh issue edit <番号> -R <owner>/<repo> --body-file <ファイル>`）。タイトルを変えるときは `--title` も渡す。そのうえで、何をなぜ変えたかを **1 つのコメント**にまとめて残す（`gh issue comment <番号> -R <owner>/<repo> --body-file <ファイル>`）。同じ Issue の紐付けも変えたなら、それも同じコメントに書く。
-- **閉じる**：`gh issue close <番号> -R <owner>/<repo> --reason <completed または "not planned"> --comment "<理由>"`。
+- **閉じる**：理由のコメントを残してから（`gh issue comment <番号> -R <owner>/<repo> --body-file <ファイル>`）、閉じる（`gh issue close <番号> -R <owner>/<repo> --reason <completed または "not planned">`）。
 - **紐付けを変える**：database id は `gh api repos/<owner>/<repo>/issues/<番号> --jq .id` で得る（`#番号` や `node_id` ではない）。
   - 依存を加える：`gh api --method POST repos/<owner>/<repo>/issues/<番号>/dependencies/blocked_by -F issue_id=<依存先の database id>`
   - 依存を外す：`gh api --method DELETE repos/<owner>/<repo>/issues/<番号>/dependencies/blocked_by/<依存先の database id>`
