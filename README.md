@@ -52,6 +52,7 @@ execute ─ 実装する作業 → dive：target → step-by-step → ai-check �
 - [prototype](./skills/prototype/SKILL.md)：話し合うだけでは決められない問いに、プロトタイプ（試作）で答えを出す。
 - [domain-modeling](./skills/domain-modeling/SKILL.md)：用語集・ADR・仕様の置き場所と書き方を定め、業務の言葉を詰める。
 - [grilling](./skills/grilling/SKILL.md)：問答の進め方。
+- [writing-for-agents](./skills/writing-for-agents/SKILL.md)：スキルや `CLAUDE.md` など、エージェントが読む文書の書き方の基準。書く・直すときと、retro が直し方を考えるときに使う。
 - [ask-human](./skills/ask-human/SKILL.md)：利用者に問うときの形。ほかのスキルは、利用者に問うときにこれを呼ぶ。
 
 一部のスキルは [mattpocock/skills](https://github.com/mattpocock/skills) をもとにしています。ライセンスは各スキルのフォルダの `LICENSE` にあります。
