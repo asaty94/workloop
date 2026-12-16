@@ -12,7 +12,7 @@
 
 ## 2. 今の姿を見る
 
-- リポジトリの `docs/GLOSSARY.md`（用語集）と `docs/adr/`（ADR）を読む。Issue が参照している仕様があれば、`docs/` の直下の、成果物と同じ名前のフォルダ（`domain-modeling` スキルの決まり）で探して読む。
+- リポジトリの `docs/GLOSSARY.md`（用語集）と `docs/adr/`（ADR）があれば読む。Issue が参照している仕様があれば、`docs/` の直下の、成果物と同じ名前のフォルダ（`domain-modeling` スキルの決まり）で探して読む。
 - Issue の要件に関わるファイルを、Issue の言葉どおりではなく、中身の意味で探して読む。どこを探したかを覚えておく。
 - `git log --since=<Issue の createdAt> --oneline` で、Issue を作った後の変更を見る。Issue の番号を参照しているコミットや、閉じた PR も手がかりにする。
 

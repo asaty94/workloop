@@ -38,7 +38,7 @@ description: define などのスキルから呼ばれ、会話で決まったこ
 ## 4. GitHub に作る
 
 - 作る先は、Issue を渡されたらそのリポジトリ、なければ今のリポジトリである。利用者のリポジトリでなさそうで、そこに作ることが会話で決まってもいなければ、作らずに止めて伝える。
-- 依存先から順に、`gh issue create` で作り、依存を紐付ける（LINKS.md の「作るときに紐付ける」）。ラベルは付けない。
+- 依存先から順に、`gh issue create -R <owner>/<repo> --title "..." --body-file <ファイル>` で作り、依存を紐付ける（LINKS.md の「作るときに紐付ける」）。ラベルは付けない。
 - Issue を渡されたときは、作る作業をその Issue のサブ Issue にする。渡された Issue は、閉じたり書き換えたりしない。
 - 渡された Issue が下書きの Issue なら、上の項目の代わりに [FINISH-DRAFT.md](FINISH-DRAFT.md) に従い、`draft` ラベルを外すところまで行う。
 

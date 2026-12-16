@@ -24,7 +24,7 @@ description: define スキルから呼ばれ、to-issue で作った複数の作
 
 ## 2. GitHub に作る
 
-- [EPIC.md](EPIC.md) に従ってタイトルと本文を書き、`gh issue create` で作る。ラベルは付けない。
+- [EPIC.md](EPIC.md) に従ってタイトルと本文を書き、`gh issue create --title "..." --body-file <ファイル>` で作る。ラベルは付けない。
 - 対象を 1 つずつサブ Issue にする（LINKS.md の「すでにある Issue の紐付けを変える」）。対象の Issue と依存は変えない。
 - 途中で失敗したら止め、紐付けた Issue と紐付けていない Issue を示す。作ったエピックは消さない。
 
