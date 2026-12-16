@@ -39,7 +39,7 @@ execute ─ 実装する作業 → dive：target → step-by-step → ai-check �
 - [step-by-step](./skills/step-by-step/SKILL.md)：要件を 1 つずつ進めて確かめ、コミットする。
 - [wizard](./skills/wizard/SKILL.md)：外部サービスの設定や秘密の値の入力など、人にしかできない操作を 1 段ずつ案内するスクリプトを作る。step-by-step の途中で、要るときだけ使う。
 - [ai-check](./skills/ai-check/SKILL.md)：新しいコンテキストの AI が、要件と決まりの観点で見直して直す。
-- [human-check](./skills/human-check/SKILL.md)：合意が変わる・取り消しにくい・AI では判断できないことだけを人に問う。作業の外で気づいた具体的な問題は、`draft` ラベルの Issue にする。
+- [human-check](./skills/human-check/SKILL.md)：合意が変わる・取り消しにくい・AI では判断できないことだけを人に問う。作業の外で気づいた具体的な問題と、後に回した要件は、`draft` ラベルの Issue にする。
 - [to-pr](./skills/to-pr/SKILL.md)：push して PR（概要・変更・AI が決めたこと）を作り、スカッシュマージする。
 - [prototype](./skills/prototype/SKILL.md)：話し合うだけでは決められない問いに、プロトタイプ（試作）で答えを出す。
 - [domain-modeling](./skills/domain-modeling/SKILL.md)：用語集・ADR・仕様の置き場所と書き方を定め、業務の言葉を詰める。
