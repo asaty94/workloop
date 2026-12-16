@@ -5,59 +5,27 @@ description: define スキルから呼ばれ、to-issue で作った複数の作
 
 # 作業の Issue をエピックにまとめる
 
-- **作業**：1 つの Issue で扱い、単独で完了を確かめられる仕事のまとまり。
-- **エピック**：複数の作業の Issue を、GitHub のサブ Issue としてまとめる親の Issue。エピックそのものは作業ではない。
-
 この手順は、エピックを新しく作ってまとめることだけを扱う。既存のエピックに作業を足すなら、`/workloop:define` にエピックの番号を渡すよう案内する。
 
 利用者に何も問わずに、エピックの作成まで進める。進められないときは、問わずに止めて理由を伝える。
 
-## 手順
+## 1. まとめる Issue を集めて確かめる
 
-### 1. まとめる Issue を集めて確かめる
+引数に番号・URL を渡されたらそれを、なければ会話の中で作った作業の Issue を対象にする。見当たらなければ、止めて伝える。
 
-- `gh repo view --json nameWithOwner` で、エピックを作るリポジトリ（`<owner>/<repo>`）を確かめる。
-- 引数に番号・URL を渡されたらそれを、なければ会話の中で作った作業の Issue を対象にする。見当たらなければ、止めて伝える。
-- 対象ごとに次を調べる。
-  - `gh issue view <番号> -R <owner>/<repo> --json number,title,state`
-  - `gh api repos/<owner>/<repo>/issues/<番号>/sub_issues`：失敗したら止める。成功していれば、次の `/parent` の 404 は親なしの意味。
-  - `gh api repos/<owner>/<repo>/issues/<番号>/parent`
-  - `gh api repos/<owner>/<repo>/issues/<番号>/dependencies/blocked_by --jq '.[].number'`：依存先
-
-次のどれかに当たれば、作らずに止めて、当たった Issue と理由を示す。親の付け替えや、対象から外すことを勝手にしない。
+対象ごとに、状態と、サブ Issue・親・依存先（[LINKS.md](../to-issue/LINKS.md) の「読む」）を調べる。次のどれかに当たれば、作らずに止めて、当たった Issue と理由を示す。親の付け替えや、対象から外すことを勝手にしない。
 
 - Issue が 1 つしかない
-- 別のリポジトリの Issue がある（URL のリポジトリが違えば、番号だけ取り出して読み替えない）
+- 今のリポジトリと別のリポジトリの Issue がある（URL のリポジトリが違えば、番号だけ取り出して読み替えない）
 - すでに親を持つ
 - すでにサブ Issue を持つ
 - すでに閉じている
+- 紐付けを読めない
 
-### 2. GitHub に作る
+## 2. GitHub に作る
 
-- タイトルと本文を、下の「エピックの書き方」で書く。下書きの承認は求めない。
-- 本文を `mktemp` の一時ファイルに書き、`gh issue create -R <owner>/<repo> --title "..." --body-file <ファイル>` で作る。ラベルは付けない。
-- 対象を 1 つずつサブ Issue にする：`gh api --method POST repos/<owner>/<repo>/issues/<エピックの番号>/sub_issues -F sub_issue_id=<database id>`。database id は `gh api repos/<owner>/<repo>/issues/<番号> --jq .id` で得る。
+- [EPIC.md](EPIC.md) に従ってタイトルと本文を書き、`gh issue create --title "..." --body-file <ファイル>` で作る。ラベルは付けない。
+- 対象を 1 つずつサブ Issue にする（LINKS.md の「すでにある Issue の紐付けを変える」）。対象の Issue と依存は変えない。
 - 途中で失敗したら止め、紐付けた Issue と紐付けていない Issue を示す。作ったエピックは消さない。
-- 対象の Issue と依存は変えない。
 
 作り終えたら、エピックの番号・URL を示す。
-
-## エピックの書き方
-
-**タイトル**：まとめた作業がすべて終わったときに何ができているかを短く書く。接頭辞（`[Epic]` など）は付けない。
-
-**本文**：「概要」の見出しの下に、文章と図だけを書く。詳細・要件・対象外は、各作業の Issue に任せる。
-
-````markdown
-## 概要
-
-<まとめた作業全体の目的と背景。経緯を知らない人にも分かるように 2〜3 文で>
-
-```mermaid
-graph LR
-  i26["#26 用語集にエピックを加える"] --> i27["#27 to-epic スキルを加える"]
-  i28["#28 README に to-epic を加える"]
-```
-````
-
-図には、まとめた Issue をすべてノードにし、依存先から依存する作業へ矢印を引く。依存のない Issue も単独のノードとして載せる。矢印は、まとめた Issue どうしの依存だけを描く。
