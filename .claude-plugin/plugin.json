@@ -1,7 +1,7 @@
 {
   "name": "workloop",
-  "version": "0.29.0",
-  "description": "仕様・実装で構成する業務と、作業の定義から AI の確認・人の確認を経てマージするまでの進め方を、エージェントに守らせるスキル集。",
+  "version": "0.30.0",
+  "description": "要件・実装で構成する業務と、作業の定義から AI の確認・人の確認を経てマージするまでの進め方を、エージェントに守らせるスキル集。",
   "author": {
     "name": "asaty94",
     "url": "https://github.com/asaty94"

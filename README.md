@@ -1,6 +1,6 @@
 # workloop
 
-仕様・実装で構成する業務と、作業の進め方を、Claude Code に守らせるスキル集です。
+要件・実装で構成する業務と、作業の進め方を、Claude Code に守らせるスキル集です。
 
 ## インストール
 
@@ -31,7 +31,7 @@ define から先は、次の順に進みます。人に問うのは grill-with-d
 define → grill-with-docs → to-pr（文書が変わったとき）→ to-issue → to-parent-issue（作業が複数で、親がないとき）
 ```
 
-- [grill-with-docs](./skills/grill-with-docs/SKILL.md)：問答で作業の定義を詰めながら、用語集・ADR・仕様を書く。
+- [grill-with-docs](./skills/grill-with-docs/SKILL.md)：問答で作業の定義を詰めながら、用語集・ADR・要件集を書く。
 - [to-issue](./skills/to-issue/SKILL.md)：決まったことを作業に分け、Issue を作って依存を紐付ける。下書きの Issue は、詰めた中身にして `draft` ラベルを外す。
 - [to-parent-issue](./skills/to-parent-issue/SKILL.md)：複数の作業の Issue を、サブ Issue としてまとめる親 Issue を作る。
 
@@ -50,7 +50,7 @@ execute ─ 実装する作業 → dive：target → step-by-step → ai-check �
 - [human-check](./skills/human-check/SKILL.md)：合意が変わる・取り消しにくい・AI では判断できないことだけを人に問う。作業の外で気づいた具体的な問題と、後に回した要件は、`draft` ラベルの Issue にする。
 - [to-pr](./skills/to-pr/SKILL.md)：push して PR（概要・変更・AI が決めたこと）を作り、スカッシュマージする。
 - [prototype](./skills/prototype/SKILL.md)：話し合うだけでは決められない問いに、プロトタイプ（試作）で答えを出す。
-- [domain-modeling](./skills/domain-modeling/SKILL.md)：用語集・ADR・仕様の置き場所と書き方を定め、業務の言葉を詰める。
+- [domain-modeling](./skills/domain-modeling/SKILL.md)：用語集・ADR・要件集の置き場所と書き方を定め、業務の言葉を詰める。
 - [grilling](./skills/grilling/SKILL.md)：問答の進め方。
 - [writing-for-agents](./skills/writing-for-agents/SKILL.md)：スキルや `CLAUDE.md` など、エージェントが読む文書の書き方の基準。書く・直すときと、retro が直し方を考えるときに使う。
 - [ask-human](./skills/ask-human/SKILL.md)：利用者に問うときの形。ほかのスキルは、利用者に問うときにこれを呼ぶ。
