@@ -1,13 +1,13 @@
 ---
-name: to-epic
-description: define スキルから呼ばれ、to-issue で作った複数の作業の Issue を、新しく作るエピックのサブ Issue としてまとめる。
+name: to-parent-issue
+description: define スキルから呼ばれ、to-issue で作った複数の作業の Issue を、新しく作る親 Issue のサブ Issue としてまとめる。
 ---
 
-# 作業の Issue をエピックにまとめる
+# 作業の Issue を親 Issue にまとめる
 
-この手順は、エピックを新しく作ってまとめることだけを扱う。既存のエピックに作業を足すなら、`/workloop:define` にエピックの番号を渡すよう案内する。
+この手順は、親 Issue を新しく作ってまとめることだけを扱う。既存の親 Issue に作業を足すなら、`/workloop:define` に親 Issue の番号を渡すよう案内する。
 
-利用者に何も問わずに、エピックの作成まで進める。進められないときは、問わずに止めて理由を伝える。
+利用者に何も問わずに、親 Issue の作成まで進める。進められないときは、問わずに止めて理由を伝える。
 
 ## 1. まとめる Issue を集めて確かめる
 
@@ -24,8 +24,8 @@ description: define スキルから呼ばれ、to-issue で作った複数の作
 
 ## 2. GitHub に作る
 
-- [EPIC.md](EPIC.md) に従ってタイトルと本文を書き、`gh issue create --title "..." --body-file <ファイル>` で作る。ラベルは付けない。
+- [PARENT-ISSUE.md](PARENT-ISSUE.md) に従ってタイトルと本文を書き、`gh issue create --title "..." --body-file <ファイル>` で作る。ラベルは付けない。
 - 対象を 1 つずつサブ Issue にする（LINKS.md の「すでにある Issue の紐付けを変える」）。対象の Issue と依存は変えない。
-- 途中で失敗したら止め、紐付けた Issue と紐付けていない Issue を示す。作ったエピックは消さない。
+- 途中で失敗したら止め、紐付けた Issue と紐付けていない Issue を示す。作った親 Issue は消さない。
 
-作り終えたら、エピックの番号・URL を示す。
+作り終えたら、親 Issue の番号・URL を示す。
