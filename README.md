@@ -31,5 +31,6 @@ Claude Code で、次の 2 つを別々に送ります。
 - [prototype](./skills/prototype/SKILL.md)：話し合うだけでは決められない問いに、プロトタイプ（試作）で答えを出す。
 - [domain-modeling](./skills/domain-modeling/SKILL.md)：用語集・ADR・仕様の置き場所と書き方を定め、業務の言葉を詰める。
 - [grilling](./skills/grilling/SKILL.md)：問答の進め方。
+- [ask-human](./skills/ask-human/SKILL.md)：利用者に問うときの形。ほかのスキルは、利用者に問うときにこれを呼ぶ。
 
 一部のスキルは [mattpocock/skills](https://github.com/mattpocock/skills) をもとにしています。ライセンスは各スキルのフォルダの `LICENSE` にあります。
