@@ -1,6 +1,6 @@
 ---
 name: to-parent-issue
-description: define スキルから呼ばれ、to-issue で作った複数の作業の Issue を、新しく作る親 Issue のサブ Issue としてまとめる。
+description: define などのスキルから呼ばれ、複数の作業の Issue を、新しく作る親 Issue のサブ Issue としてまとめる。
 ---
 
 # 作業の Issue を親 Issue にまとめる

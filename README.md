@@ -19,7 +19,7 @@ Claude Code で、次の 2 つを別々に送ります。
 
 - [define](./skills/entry/define/SKILL.md)：考えや下書きの Issue（`draft` ラベルの付いた、まだ詰めていない Issue）を問答で詰め、作業の Issue を作るまで進める。問答で書いた文書は、Issue を作る前にマージする。
 - [execute](./skills/entry/execute/SKILL.md)：会話で決まった作業、または作業の Issue を、マージまで進める。実装する作業は dive、判断する作業は prototype に振り分ける。親 Issue を渡すと、すぐ始められる作業を 1 つ選ぶ。
-- [triage](./skills/entry/triage/SKILL.md)：開いている Issue をすべてリポジトリの今の姿と照らし合わせ、閉じる・書き直す・紐付けを直すことで、どれもすぐ execute にかけられる状態に整える。下書きの Issue は、問答で詰めて `draft` ラベルを外す。GitHub を変える前に、1 件ずつ承認を求める。
+- [triage](./skills/entry/triage/SKILL.md)：開いている Issue をすべてリポジトリの今の姿と照らし合わせ、閉じる・書き直す・紐付けを直すことで、どれもすぐ execute にかけられる状態に整える。下書きの Issue は、問答で詰めて `draft` ラベルを外す。GitHub を変える前に、1 件ずつ承認を求める。最後に、同じ目的の Issue を、承認を求めずに親 Issue にまとめる。
 - [retro](./skills/entry/retro/SKILL.md)：セッションを振り返り、次の作業がうまく進むように環境の直し方を提案し、次も起きそうなものを下書きの Issue にする。採る案は define か triage で詰め、要らないものは閉じる。
 - [wait-what](./skills/entry/wait-what/SKILL.md)：分からなかった説明を、前提から平易に言い直させる。
 
