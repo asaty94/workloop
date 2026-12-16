@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>prototype：文章の案の置き方</title>
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#eef0f2;color:#1f2328;font:15px/1.8 "Hiragino Sans","Noto Sans JP",sans-serif;padding:24px 24px 110px}
+main{max-width:1080px;margin:auto}
+h1{font-size:20px;margin:0}.sub{color:#59636e;margin:0 0 16px}
+#lead{background:#fff;border-left:4px solid #2f5fb3;padding:10px 16px;margin-bottom:22px}
+h2.ex{font-size:16px;margin:24px 0 6px}.note{font-size:13px;color:#59636e;margin:0 0 8px}
+.win{display:grid;grid-template-columns:250px minmax(0,1fr);height:430px;background:#fff;border:1px solid #c9d0d7;border-radius:8px;overflow:hidden}
+.files{background:#f6f8fa;border-right:1px solid #d9dfe4;padding:10px 8px;overflow:auto}
+.files small{color:#59636e;padding:0 8px}
+.files button{display:block;width:100%;text-align:left;border:0;background:none;border-radius:5px;padding:6px 8px;font:12px/1.5 ui-monospace,Menlo,monospace;cursor:pointer;color:inherit;overflow-wrap:anywhere}
+.files button.on{background:#d8e4f7;font-weight:600}
+.doc{overflow:auto;padding:18px 30px}
+.doc h1{font-size:21px;margin:0 0 10px}.doc h2{font-size:17px;margin:20px 0 6px}.doc h3{font-size:15px;margin:12px 0 2px}.doc p{margin:0 0 12px}
+.mark .v{background:#fff6d6;box-shadow:-8px 0 0 #fff6d6,-12px 0 0 #d9a400}
+.bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#1f2328;color:#fff;border-radius:10px;padding:8px 10px;display:flex;gap:10px;align-items:center;white-space:nowrap}
+.bar button{background:#3a424b;color:#fff;border:0;border-radius:6px;width:36px;height:32px;font-size:16px;cursor:pointer}
+#name{min-width:270px;text-align:center}
+label{font-size:13px}
+@media(max-width:700px){.win{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:520px}.files{border-right:0;border-bottom:1px solid #d9dfe4}#name{min-width:0}}
+</style></head><body><main>
+<h1>文章の案の置き方を 3 通りで見比べる（prototype）</h1>
+<p class="sub">問い：文章の案を比べるとき、案をファイルにどう置くと比べやすいか。枠の中は、フォルダと、開いたファイルの見え方をまねたもの。</p>
+<div id="lead"></div>
+<label><input type="checkbox" id="mk" checked> 案ごとに違う部分に色を付ける（実際のファイルには付かない）</label>
+<div id="out"></div></main>
+<div class="bar"><button id="prev" aria-label="前の置き方">←</button><span id="name"></span><button id="next" aria-label="次の置き方">→</button></div>
+<script>
+// 例 1：docs/adr/0001 の実際の文章。導入だけを差し替える
+const T='<h1>人に問うことがなければ自動でマージする</h1>';
+const AFTER=`<ol><li><b>合意が変わる</b>：要件を満たせない、要件を変えたい、対象外に触れないと終わらない。</li>
+<li><b>取り消しにくい</b>：データの削除、外部への公開、認証・権限・個人情報に関わる変更など、マージした後で戻しても影響が残る。合意に明示されているものは除く。</li>
+<li><b>AI では判断できない</b>：見た目や文章の好みのように、人が見ないと要件を満たしたと言えない。合意に答えがなく、どちらを選ぶかで成果物の中身が変わる。要件かリポジトリの決まりに根拠のある指摘が、2 回直しても残る。</li></ol>
+<p>プロトタイプの案を選ぶこと、人にしかできない操作（wizard）、triage の承認は、人がいないと成り立たないので例外とする。進めると壊すおそれがあるとき（push を拒まれた、CI が通らないなど）は、問わずに止めて理由を伝える。</p>
+<p>定義のときの問答で書いた文書（用語集・ADR・仕様）は、問答で合意しているので、改めて問わずに、Issue を作る前にマージする。</p>`;
+const I=[
+['A 問いかけで始める','<p>AI が作業を終えたとき、マージの前に、人は何を確かめればよいだろうか。すべてを確かめれば安全だが、問いが多いと作業が進まず、大事な問いが埋もれる。そこで、人の確認では次のどれかに当てはまることだけを問い、1 つもなければ、問わずにマージする。</p>'],
+['B 事例から入る','<p>以前は、AI が決めたことと、作業の外で気づいたことを、すべて人に問うていた。すると、成果物の中身に響かない問いが多くなった。この反省から、人の確認で問うことを、次のどれかに当てはまるものに絞る。1 つもなければ、問わずにマージする。</p>'],
+['C 結論を先に言う','<p>人に問う場面を、定義のときの問答と、マージ前の人の確認の 2 つだけにする。人の確認では次のどれかに当てはまることだけを問い、1 つもなければ、問わずにマージする。問いが多いと作業が進まず、大事な問いが埋もれるためである。</p>']];
+// 例 2：README の章立て
+const R='<h1>workloop</h1>';
+const o=a=>a.map(([h,t])=>`<h3>${h}</h3><p>${t}</p>`).join('');
+const O=[
+['A 呼び出す人で分ける',o([['1. インストール','2 つのコマンド'],['2. 人が呼び出すもの','to-issue、to-epic、execute、triage、retro、wait-what、grill-with-docs'],['3. AI が自動で使うもの','dive、target、step-by-step、ai-check、human-check、to-pr、prototype、domain-modeling、grilling、ask-human']])],
+['B 作業の流れの順に並べる',o([['1. インストール','2 つのコマンド'],['2. 作業を決める','grill-with-docs、grilling、domain-modeling、to-issue、to-epic'],['3. 試して答えを出す','prototype'],['4. 実装してマージする','execute、dive、target、step-by-step、ai-check、human-check、to-pr'],['5. 整える・振り返る','triage、retro'],['6. どの段階でも使う','ask-human、wait-what']])],
+['C やりたいことから引く',o([['1. 何をするかを決めたい','grill-with-docs、to-issue、to-epic'],['2. 作業をマージまで進めたい','execute（中で dive などが動く）'],['3. 形や仕組みを試して決めたい','prototype'],['4. たまった Issue を片付けたい','triage'],['5. 進め方を良くしたい','retro'],['6. 説明が分からない','wait-what'],['7. インストール','2 つのコマンド']])]];
+const v=h=>`<div class="v">${h}</div>`;
+const copies=(base,head,vs,after)=>vs.map(([n,h])=>[`${base}-prototype-${n[0]}.md`,head+v(h)+after]);
+const one=(base,head,vs,after)=>[[`${base}-prototype.md`,head+vs.map(([n,h])=>v(`<h2>${n}</h2>${h}`)).join('')+(after?'<h2>（ここから実際の続き）</h2>'+after:'')]];
+const i1=()=>copies('0001',T,I,AFTER),i2=()=>one('0001',T,I,AFTER),o1=()=>copies('README',R,O,''),o2=()=>one('README',R,O,'');
+const V=[
+['a','いつも案ごとの写し','どちらの例でも、案の数だけファイルを作る。',i1,o1],
+['b','いつも 1 つのファイル','どちらの例でも、1 つのファイルに見出しで区切って並べる。',i2,o2],
+['c','前後の文章があるかで分ける','前後に文章がある導入は a と同じ、全体を比べる章立ては b と同じ置き方になる。',i1,o2]];
+const $=s=>document.querySelector(s);let k=Math.max(0,V.findIndex(x=>'#'+x[0]===location.hash));
+function win(title,note,files){const s=document.createElement('section');
+ s.innerHTML=`<h2 class="ex">${title}</h2><p class="note">${note}</p><div class="win"><div class="files"><small>ファイル：${files.length} つ</small>${files.map(f=>`<button>${f[0]}</button>`).join('')}</div><div class="doc" tabindex="0"></div></div>`;
+ const b=[...s.querySelectorAll('button')],d=s.querySelector('.doc');
+ const go=i=>{b.forEach((x,j)=>x.classList.toggle('on',i===j));d.innerHTML=files[i][1]};
+ b.forEach((x,i)=>x.onclick=()=>go(i));go(0);return s}
+function draw(){const [id,n,l,f,g]=V[k];$('#name').textContent=`${id}. ${n}`;$('#lead').innerHTML=`<b>${id}. ${n}</b><br>${l}`;
+ $('#out').replaceChildren(win('例 1：文書の導入を 3 案で比べる','題材は docs/adr/0001。導入の後に、実際の本文が続く。',f()),win('例 2：全体の章立てを 3 案で比べる','題材は README。全体が案なので、前後の文章がない。',g()));
+ location.hash=id}
+const mv=d=>{k=(k+d+3)%3;draw()};
+$('#prev').onclick=()=>mv(-1);$('#next').onclick=()=>mv(1);
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')mv(-1);if(e.key==='ArrowRight')mv(1)});
+const mk=()=>$('#out').classList.toggle('mark',$('#mk').checked);$('#mk').onchange=mk;mk();draw();
+</script></body></html>
