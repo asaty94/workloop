@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # 開いている Issue を整える
 
-開いている Issue をすべて、リポジトリの今の姿と照らし合わせ、どれもすぐ `/workloop:execute` にかけられる状態にする。
+開いている Issue をすべて、リポジトリの今の姿と照らし合わせ、どれもすぐ `/workloop:execute`（親 Issue なら `/workloop:execute-parent-issue`）にかけられる状態にする。
 
 **下書きの Issue** とは、`draft` ラベルの付いた、人とまだ詰めていない Issue である。形が整っていても、中身は利用者と決めたことではない。**変更案**とは、GitHub に反映する前に利用者に見せる、Issue ごとの変更の案である。
 
