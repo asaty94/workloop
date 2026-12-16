@@ -133,11 +133,32 @@ ask_secret() {
   printf -v "$key" '%s' "$input"
 }
 
+# ask_file KEY "Prompt" reads a file path and puts the file's contents into $KEY.
+# For values that can't be pasted: several lines (PEM, JSON) or 1000+ characters.
+# Unescapes the backslashes a terminal adds when a file is dropped on it.
+ask_file() {
+  local key="$1" prompt="$2" path
+  while :; do
+    printf '  %s%s%s ' "$BOLD" "$prompt" "$RESET"
+    # shellcheck disable=SC2162
+    read path || return 1
+    path="${path/#\~/$HOME}"
+    [[ -f "$path" && -r "$path" && -s "$path" ]] && break
+    warn "ファイルを読めないか、中身が空です。もう一度入力してください"
+  done
+  printf -v "$key" '%s' "$(cat "$path")"
+}
+
 # write_env KEY VALUE upserts KEY='VALUE' into ENV_FILE (replaces any existing
 # line) and sets $KEY. Idempotent. Creates ENV_FILE at mode 0600; writes through
 # a symlink and keeps an existing file's mode.
 write_env() {
   local key="$1" value="$2" tmp sq="'\\''"
+  if [[ "$value" == *$'\n'* ]]; then
+    SKIPPED+=("${ENV_FILE} の ${key}（複数行の値は書き込めません）")
+    warn "${key} は複数行なので、${ENV_FILE} に書き込みませんでした"
+    return
+  fi
   [[ -e "$ENV_FILE" ]] || (umask 077 && : > "$ENV_FILE")
   tmp=$(mktemp)
   grep -vE "^${key}=" "$ENV_FILE" > "$tmp" || true
@@ -149,10 +170,19 @@ write_env() {
   printf '  %s✓ 書き込みました%s %s → %s\n' "$GREEN" "$RESET" "$key" "$ENV_FILE"
 }
 
+# _empty NAME VALUE: true when VALUE is empty, and records it, so that an empty
+# value never overwrites what GitHub already has.
+_empty() {
+  [[ -z "$2" ]] || return 1
+  SKIPPED+=("GitHub の ${1}（値が空だったので登録していません）")
+  warn "${1} は値が空なので、登録しませんでした"
+}
+
 # set_secret NAME VALUE sets a GitHub Actions repo secret via gh. Falls back
 # to a warning (and records it) if gh is unavailable or unauthenticated.
 set_secret() {
   local name="$1" value="$2"
+  if _empty "$name" "$value"; then return; fi
   if command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then
     if printf '%s' "$value" | gh secret set "$name" >/dev/null 2>&1; then
       WRITTEN_SECRET+=("$name")
@@ -167,6 +197,7 @@ set_secret() {
 # set_var NAME VALUE sets a GitHub Actions repo variable (non-secret).
 set_var() {
   local name="$1" value="$2"
+  if _empty "$name" "$value"; then return; fi
   if command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then
     if gh variable set "$name" --body "$value" >/dev/null 2>&1; then
       printf '  %s✓ 登録しました%s GitHub の variable %s\n' "$GREEN" "$RESET" "$name"
