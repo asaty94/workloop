@@ -1,5 +1,5 @@
 ---
-name: execute-all
+name: execute-parent-issue
 description: 親 Issue を受け取り、サブ Issue の作業を、始められるものがなくなるまで並列で進めてマージする。同時に進める数は既定で 3 つで、番号の後に数を添えると変えられる。
 disable-model-invocation: true
 ---
@@ -14,6 +14,7 @@ disable-model-invocation: true
 
 - 本文・ラベル・状態・担当者を読む。閉じているか、**下書きの Issue**（`draft` ラベルの付いた、人とまだ詰めていない Issue）なら、始めずに止めて伝える。
 - サブ Issue を調べる（[LINKS.md](../../parts/to-issue/LINKS.md) の「読む」）。失敗したら、止めて伝える。サブ Issue がなければ、作業は 1 つなので、`/workloop:execute <番号>` を使うよう案内して止める。
+- 依存先（LINKS.md の「読む」）を調べる。失敗したら、止めて伝える。開いている依存先があれば、その番号とタイトルを示し、始めずに止める。依存先が閉じるか、要らない依存なら紐付けを外せば、始められると伝える。
 - 担当者がいれば、ほかのセッションが進めているおそれがある。`ask-human` スキルを呼び、その形で、続けてよいかを問う。
 
 ## 2. 始められる作業を選ぶ
