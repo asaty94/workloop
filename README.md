@@ -17,15 +17,23 @@ Claude Code で、次の 2 つを別々に送ります。
 
 ### 人が呼び出すもの
 
-- [to-issue](./skills/to-issue/SKILL.md)：会話・仕様を、作業の Issue にまとめて GitHub に作る。grill-with-docs の問答が済んでいなければ先に問答を進め、済んだら確認せずに作る。
-- [to-epic](./skills/to-epic/SKILL.md)：複数の作業の Issue を、サブ Issue としてまとめるエピックを作る。to-issue で作業を複数作った後に使う。
+- [define](./skills/define/SKILL.md)：考えや下書きの Issue（`draft` ラベルの付いた、まだ詰めていない Issue）を問答で詰め、作業の Issue を作るまで進める。問答で書いた文書は、Issue を作る前にマージする。
 - [execute](./skills/execute/SKILL.md)：会話で決まった作業、または作業の Issue を、マージまで進める。実装する作業は dive、判断する作業は prototype に振り分ける。エピックを渡すと、すぐ始められる作業を 1 つ選ぶ。
 - [triage](./skills/triage/SKILL.md)：開いている Issue をすべてリポジトリの今の姿と照らし合わせ、閉じる・書き直す・紐付けを直すことで、どれもすぐ execute にかけられる状態に整える。
 - [retro](./skills/retro/SKILL.md)：セッションを振り返り、次の作業がうまく進むように環境の直し方を提案する。
 - [wait-what](./skills/wait-what/SKILL.md)：分からなかった説明を、前提から平易に言い直させる。
-- [grill-with-docs](./skills/grill-with-docs/SKILL.md)：問答で作業の定義を詰めながら、用語集・ADR・仕様を書く。
 
 ### AI が自動で使うもの
+
+define から先は、次の順に進みます。人に問うのは grill-with-docs の問答だけです。
+
+```
+define → grill-with-docs → to-pr（文書が変わったとき）→ to-issue → to-epic（作業が複数で、親がないとき）
+```
+
+- [grill-with-docs](./skills/grill-with-docs/SKILL.md)：問答で作業の定義を詰めながら、用語集・ADR・仕様を書く。
+- [to-issue](./skills/to-issue/SKILL.md)：決まったことを作業に分け、Issue を作って依存を紐付ける。下書きの Issue は、詰めた中身にして `draft` ラベルを外す。
+- [to-epic](./skills/to-epic/SKILL.md)：複数の作業の Issue を、サブ Issue としてまとめるエピックを作る。
 
 execute から先は、次の順に進みます。dive の中で人に問うのは human-check だけで、問うことがなければそのままマージします。人にしかできない操作があるときだけ、step-by-step が wizard を呼んで操作を頼みます。リポジトリに変更が残らない作業では、PR を作らず、結果を Issue にコメントして閉じます（Issue がなければ会話で伝えます）。prototype は、案を選ぶときなどに人に問います。
 

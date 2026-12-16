@@ -29,6 +29,7 @@ description: dive スキルから呼ばれ、作業の合意（何をするか�
 **Issue があるとき**
 
 - `gh issue view <番号> -R <owner>/<repo> --json number,title,body,comments` で本文とコメントを読む。`gh api repos/<owner>/<repo>/issues/<番号>/parent` でエピック（複数の作業の Issue をまとめる Issue）を調べ、あれば読む。404 は、エピックがないという意味である。
+- 依存先（`gh api --paginate repos/<owner>/<repo>/issues/<番号>/dependencies/blocked_by`）があれば、その本文とコメントも読む。試作で出した答えは、答えを出した作業の Issue のコメントに書かれているためである。
 - Issue の本文やチェックボックスは書き換えない。
 - `prototype` スキルで作った試作の答え（問いへの結論）を取り込む作業なら、答えのうち、Issue の要件の範囲に入るものも合意とする。このときは、次の「Issue がないとき」と同じように、答えをファイルに書き出す。
 
