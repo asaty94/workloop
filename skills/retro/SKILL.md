@@ -34,7 +34,7 @@ disable-model-invocation: true
 
 ### 3. 改善案を考える
 
-先に `writing-for-agents` スキルを呼ぶ。スキルや `CLAUDE.md` などの文書が苦労のもとになったかの見極めと、その直し方の案は、このスキルの基準に沿わせる。
+先に `writing-for-agents` スキルを呼ぶ。スキルや `CLAUDE.md` などの文書が苦労のもとになったかの見極めと、その直し方の案は、`writing-for-agents` の基準に沿わせる。
 
 拾った場面ごとに、原因を次の観点のどれかに当てはめ、直し方を考える。
 
