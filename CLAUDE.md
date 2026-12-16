@@ -1,5 +1,10 @@
 # workloop
 
+## スキルの置き場所
+
+- `disable-model-invocation: true` のあるスキル（人だけが呼ぶもの）は `skills/entry/` に、ないスキルは `skills/parts/` に置く。この設定を付け外ししたら、フォルダも移す。
+- `skills/` の下にほかのフォルダを作るときは、`.claude-plugin/plugin.json` の `skills` にも書く。書かないと、その中のスキルは読み込まれない。
+
 ## スキルを書くときの決まり
 
 - スキルは `docs/GLOSSARY.md` を読まなくても動くように書く。スキルを使う先のリポジトリに、この用語集はないためである。

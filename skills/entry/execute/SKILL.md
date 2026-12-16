@@ -15,7 +15,7 @@ Issue の番号・URL を渡されたとき、または渡されなくても、�
 - Issue のリポジトリ（`<owner>/<repo>`）は URL から取り、番号だけなら今のリポジトリとする。
 - 本文・ラベル・状態・コメントを読む。閉じていれば、始めずに止めて伝える。
 - `draft` ラベルが付いていれば実行しない。人とまだ詰めていない Issue なので、中身を詰めて `draft` ラベルを外せば実行できると伝えて止める。
-- サブ Issue を調べる（[LINKS.md](../to-issue/LINKS.md) の「読む」）。失敗したら、止めて伝える。サブ Issue がなければ、その Issue が作業である。
+- サブ Issue を調べる（[LINKS.md](../../parts/to-issue/LINKS.md) の「読む」）。失敗したら、止めて伝える。サブ Issue がなければ、その Issue が作業である。
 - サブ Issue があれば、それは作業をまとめる**親 Issue**である。[PARENT-ISSUE.md](PARENT-ISSUE.md) に従って、サブ Issue から作業を 1 つ選ぶ。
 
 ## 2. 種類に合うスキルを呼ぶ
