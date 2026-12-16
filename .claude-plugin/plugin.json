@@ -1,6 +1,6 @@
 {
   "name": "workloop",
-  "version": "0.38.0",
+  "version": "0.39.0",
   "description": "要件・実装で構成する業務と、作業の定義から AI の確認・人の確認を経てマージするまでの進め方を、エージェントに守らせるスキル集。",
   "author": {
     "name": "asaty94",
