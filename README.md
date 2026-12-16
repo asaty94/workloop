@@ -27,7 +27,7 @@ Claude Code で、次の 2 つを別々に送ります。
 
 ### AI が自動で使うもの
 
-execute から先は、次の順に進みます。人に問うのは human-check だけで、問うことがなければそのままマージします。
+execute から先は、次の順に進みます。dive の中で人に問うのは human-check だけで、問うことがなければそのままマージします。prototype は、案を選ぶときなどに人に問います。
 
 ```
 execute ─ 実装する作業 → dive：target → step-by-step → ai-check → human-check → to-pr
