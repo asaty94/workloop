@@ -19,8 +19,8 @@ Claude Code で、次の 2 つを別々に送ります。
 
 - [define](./skills/define/SKILL.md)：考えや下書きの Issue（`draft` ラベルの付いた、まだ詰めていない Issue）を問答で詰め、作業の Issue を作るまで進める。問答で書いた文書は、Issue を作る前にマージする。
 - [execute](./skills/execute/SKILL.md)：会話で決まった作業、または作業の Issue を、マージまで進める。実装する作業は dive、判断する作業は prototype に振り分ける。エピックを渡すと、すぐ始められる作業を 1 つ選ぶ。
-- [triage](./skills/triage/SKILL.md)：開いている Issue をすべてリポジトリの今の姿と照らし合わせ、閉じる・書き直す・紐付けを直すことで、どれもすぐ execute にかけられる状態に整える。
-- [retro](./skills/retro/SKILL.md)：セッションを振り返り、次の作業がうまく進むように環境の直し方を提案する。
+- [triage](./skills/triage/SKILL.md)：開いている Issue をすべてリポジトリの今の姿と照らし合わせ、閉じる・書き直す・紐付けを直すことで、どれもすぐ execute にかけられる状態に整える。下書きの Issue は、問答で詰めて `draft` ラベルを外す。GitHub を変える前に、1 件ずつ承認を求める。
+- [retro](./skills/retro/SKILL.md)：セッションを振り返り、次の作業がうまく進むように環境の直し方を提案する。採る案は、execute でマージまで進めるか、define で作業の Issue にする。
 - [wait-what](./skills/wait-what/SKILL.md)：分からなかった説明を、前提から平易に言い直させる。
 
 ### AI が自動で使うもの
@@ -52,6 +52,7 @@ execute ─ 実装する作業 → dive：target → step-by-step → ai-check �
 - [prototype](./skills/prototype/SKILL.md)：話し合うだけでは決められない問いに、プロトタイプ（試作）で答えを出す。
 - [domain-modeling](./skills/domain-modeling/SKILL.md)：用語集・ADR・仕様の置き場所と書き方を定め、業務の言葉を詰める。
 - [grilling](./skills/grilling/SKILL.md)：問答の進め方。
+- [writing-for-agents](./skills/writing-for-agents/SKILL.md)：スキルや `CLAUDE.md` など、エージェントが読む文書の書き方の基準。書く・直すときと、retro が直し方を考えるときに使う。
 - [ask-human](./skills/ask-human/SKILL.md)：利用者に問うときの形。ほかのスキルは、利用者に問うときにこれを呼ぶ。
 
 一部のスキルは [mattpocock/skills](https://github.com/mattpocock/skills) をもとにしています。ライセンスは各スキルのフォルダの `LICENSE` にあります。
