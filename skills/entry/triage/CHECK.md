@@ -7,7 +7,7 @@
 ## 1. Issue を読む
 
 - 本文・ラベル・コメント・作った日時を読む。
-- サブ Issue・親・依存先・依存している Issue を、[LINKS.md](../to-issue/LINKS.md) の「読む」で調べる。サブ Issue があれば、その Issue は、複数の作業をまとめる**親 Issue**として扱う。
+- サブ Issue・親・依存先・依存している Issue を、[LINKS.md](../../parts/to-issue/LINKS.md) の「読む」で調べる。サブ Issue があれば、その Issue は、複数の作業をまとめる**親 Issue**として扱う。
 - 親・サブ Issue・依存先・依存している Issue も、タイトルと状態（開いている・閉じている）を読む。中身に関わるなら本文も読む。
 
 ## 2. 今の姿を見る
@@ -33,7 +33,7 @@
 
 ### 形
 
-[作業の Issue の書き方](../to-issue/ISSUE.md)のとおりになっているかを確かめる。親 Issue は、代わりに[親 Issue の書き方](../to-parent-issue/PARENT-ISSUE.md)で確かめる。
+[作業の Issue の書き方](../../parts/to-issue/ISSUE.md)のとおりになっているかを確かめる。親 Issue は、代わりに[親 Issue の書き方](../../parts/to-parent-issue/PARENT-ISSUE.md)で確かめる。
 
 形になっていないときは、本文とコメントから中身を読み取って形に書き直せるかを見る。目的・要件・対象外のどれかが本文からもコメントからも読み取れず、こちらで決めると中身が変わるなら、「決まっていないことが多い」とする。
 

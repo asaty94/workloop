@@ -1,6 +1,6 @@
 {
   "name": "workloop",
-  "version": "0.30.0",
+  "version": "0.31.0",
   "description": "要件・実装で構成する業務と、作業の定義から AI の確認・人の確認を経てマージするまでの進め方を、エージェントに守らせるスキル集。",
   "author": {
     "name": "asaty94",
@@ -8,5 +8,9 @@
   },
   "homepage": "https://github.com/asaty94/workloop",
   "repository": "https://github.com/asaty94/workloop",
-  "license": "MIT"
+  "license": "MIT",
+  "skills": [
+    "./skills/entry/",
+    "./skills/parts/"
+  ]
 }
