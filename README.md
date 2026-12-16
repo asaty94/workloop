@@ -19,6 +19,7 @@ Claude Code で、次の 2 つを別々に送ります。
 
 - [define](./skills/entry/define/SKILL.md)：考えや下書きの Issue（`draft` ラベルの付いた、まだ詰めていない Issue）を問答で詰め、作業の Issue を作るまで進める。問答で書いた文書は、Issue を作る前にマージする。
 - [execute](./skills/entry/execute/SKILL.md)：会話で決まった作業、または作業の Issue を、マージまで進める。実装する作業は dive、判断する作業は decide に振り分ける。親 Issue を渡すと、すぐ始められる作業を 1 つ選ぶ。始めるときに自分を Issue の担当者にし、担当者のいる Issue は選ばない。直接渡された Issue に担当者がいれば、続けてよいかを問う。
+- [execute-all](./skills/entry/execute-all/SKILL.md)：親 Issue を渡すと、サブ Issue の作業を、始められるものがなくなるまで並列で進め、1 つずつマージする。同時に進めるのは 3 つまでで、`/workloop:execute-all <番号> <数>` で変えられる。人への問いは、ほかに進められる作業がなくなったときにまとめて問う。サブ Issue がすべて閉じたら、親 Issue も閉じる。
 - [triage](./skills/entry/triage/SKILL.md)：開いている Issue をすべてリポジトリの今の姿と照らし合わせ、閉じる・書き直す・紐付けを直すことで、どれもすぐ execute にかけられる状態に整える。下書きの Issue は、問答で詰めて `draft` ラベルを外す。GitHub を変える前に、1 件ずつ承認を求める。最後に、同じ目的の Issue を、承認を求めずに親 Issue にまとめる。
 - [retro](./skills/entry/retro/SKILL.md)：セッションを振り返り、次の作業がうまく進むように環境の直し方を提案し、次も起きそうなものを下書きの Issue にする。採る案は define か triage で詰め、要らないものは閉じる。
 - [wait-what](./skills/entry/wait-what/SKILL.md)：分からなかった説明を、前提から平易に言い直させる。
@@ -41,6 +42,8 @@ execute から先は、次の順に進みます。dive の中で人に問うの�
 execute ─ 実装する作業 → dive：target → step-by-step → ai-check → human-check → to-pr
         └ 判断する作業 → decide → 待っていた Issue に答えを反映 → 答えを取り込む変更を dive へ
 ```
+
+execute-all は、作業ごとにサブエージェントと作業ツリーを分け、それぞれに同じ順で human-check まで進めさせます。人に問うことと、to-pr でのマージは、execute-all を起動したセッションがまとめて受け持ちます。マージの前には、最新の main を取り込んで確かめ直します。下書きの Issue と、担当者のいる Issue は飛ばし、同じファイルを変えそうな作業は同時に進めません。
 
 - [dive](./skills/parts/dive/SKILL.md)：1 つの作業を、target から to-pr までの 5 つのスキルを順に呼んでマージまで進める。
 - [target](./skills/parts/target/SKILL.md)：何をするかと確かめ方を決め、作業用のブランチを用意する。
