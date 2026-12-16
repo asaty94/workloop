@@ -1,7 +1,6 @@
 ---
 name: to-epic
-description: 複数の作業の Issue を、新しく作るエピックのサブ Issue としてまとめる。to-issue で作業を複数作った後に使う。エピックそのものは作業ではない。
-disable-model-invocation: true
+description: define スキルから呼ばれ、to-issue で作った複数の作業の Issue を、新しく作るエピックのサブ Issue としてまとめる。
 ---
 
 # 作業の Issue をエピックにまとめる
@@ -9,23 +8,23 @@ disable-model-invocation: true
 - **作業**：1 つの Issue で扱い、単独で完了を確かめられる仕事のまとまり。
 - **エピック**：複数の作業の Issue を、GitHub のサブ Issue としてまとめる親の Issue。エピックそのものは作業ではない。
 
-この手順は、エピックを新しく作ってまとめることだけを扱う。既存のエピックに作業を足すなら、`/workloop:to-issue` にエピックの番号を渡すよう案内する。
+この手順は、エピックを新しく作ってまとめることだけを扱う。既存のエピックに作業を足すなら、`/workloop:define` にエピックの番号を渡すよう案内する。
 
-利用者に問うときは、どの場面でも `ask-human` スキルを呼び、その形で問う。
+利用者に何も問わずに、エピックの作成まで進める。進められないときは、問わずに止めて理由を伝える。
 
 ## 手順
 
 ### 1. まとめる Issue を集めて確かめる
 
 - `gh repo view --json nameWithOwner` で、エピックを作るリポジトリ（`<owner>/<repo>`）を確かめる。
-- 引数に番号・URL を渡されたらそれを、なければ会話の中で作った作業の Issue を対象にする。見当たらなければ、どの Issue をまとめるかを `ask-human` の形で問う。
+- 引数に番号・URL を渡されたらそれを、なければ会話の中で作った作業の Issue を対象にする。見当たらなければ、止めて伝える。
 - 対象ごとに次を調べる。
   - `gh issue view <番号> -R <owner>/<repo> --json number,title,state`
   - `gh api repos/<owner>/<repo>/issues/<番号>/sub_issues`：失敗したら止める。成功していれば、次の `/parent` の 404 は親なしの意味。
   - `gh api repos/<owner>/<repo>/issues/<番号>/parent`
   - `gh api repos/<owner>/<repo>/issues/<番号>/dependencies/blocked_by --jq '.[].number'`：依存先
 
-次のどれかに当たれば、作らずに止めて、当たった Issue と理由を示し、どうするかを `ask-human` の形で問う。親の付け替えや、対象から外すことを勝手にしない。
+次のどれかに当たれば、作らずに止めて、当たった Issue と理由を示す。親の付け替えや、対象から外すことを勝手にしない。
 
 - Issue が 1 つしかない
 - 別のリポジトリの Issue がある（URL のリポジトリが違えば、番号だけ取り出して読み替えない）
@@ -33,12 +32,9 @@ disable-model-invocation: true
 - すでにサブ Issue を持つ
 - すでに閉じている
 
-### 2. 下書きを見せて承認を得る
+### 2. GitHub に作る
 
-タイトルと本文の下書きを見せ、このまま作ってよいかを `ask-human` の形で問う。承認を得るまで作らない。
-
-### 3. GitHub に作る
-
+- タイトルと本文を、下の「エピックの書き方」で書く。下書きの承認は求めない。
 - 本文を `mktemp` の一時ファイルに書き、`gh issue create -R <owner>/<repo> --title "..." --body-file <ファイル>` で作る。ラベルは付けない。
 - 対象を 1 つずつサブ Issue にする：`gh api --method POST repos/<owner>/<repo>/issues/<エピックの番号>/sub_issues -F sub_issue_id=<database id>`。database id は `gh api repos/<owner>/<repo>/issues/<番号> --jq .id` で得る。
 - 途中で失敗したら止め、紐付けた Issue と紐付けていない Issue を示す。作ったエピックは消さない。
