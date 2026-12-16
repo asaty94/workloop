@@ -19,8 +19,7 @@ Claude Code で、次の 2 つを別々に送ります。
 
 - [to-issue](./skills/to-issue/SKILL.md)：会話・仕様を、作業の Issue にまとめて GitHub に作る。grill-with-docs の問答が済んでいなければ先に問答を進め、済んだら確認せずに作る。
 - [to-epic](./skills/to-epic/SKILL.md)：複数の作業の Issue を、サブ Issue としてまとめるエピックを作る。to-issue で作業を複数作った後に使う。
-- [execute](./skills/execute/SKILL.md)：会話で決まった作業、または作業の Issue を、作業の要件ごとに確かめながら行い、コミットする。
-- [to-pr](./skills/to-pr/SKILL.md)：execute でコミットした作業のうち、合意から外れたところと、execute が書き残した直さなかった指摘・作業の外で気づいたことを PR の前に問い、片づいたら push して PR（概要・変更）を作る。
+- [execute](./skills/execute/SKILL.md)：会話で決まった作業、または作業の Issue を、マージまで進める。実装する作業は dive、判断する作業は prototype に振り分ける。エピックを渡すと、すぐ始められる作業を 1 つ選ぶ。
 - [triage](./skills/triage/SKILL.md)：開いている Issue をすべてリポジトリの今の姿と照らし合わせ、閉じる・書き直す・紐付けを直すことで、どれもすぐ execute にかけられる状態に整える。
 - [retro](./skills/retro/SKILL.md)：セッションを振り返り、次の作業がうまく進むように環境の直し方を提案する。
 - [wait-what](./skills/wait-what/SKILL.md)：分からなかった説明を、前提から平易に言い直させる。
@@ -28,6 +27,19 @@ Claude Code で、次の 2 つを別々に送ります。
 
 ### AI が自動で使うもの
 
+execute から先は、次の順に進みます。dive の中で人に問うのは human-check だけで、問うことがなければそのままマージします。prototype は、案を選ぶときなどに人に問います。
+
+```
+execute ─ 実装する作業 → dive：target → step-by-step → ai-check → human-check → to-pr
+        └ 判断する作業 → prototype → 答えを取り込む変更を dive へ
+```
+
+- [dive](./skills/dive/SKILL.md)：1 つの作業を、下の 5 つのスキルを順に呼んでマージまで進める。
+- [target](./skills/target/SKILL.md)：何をするかと確かめ方を決め、作業用のブランチを用意する。
+- [step-by-step](./skills/step-by-step/SKILL.md)：要件を 1 つずつ進めて確かめ、コミットする。
+- [ai-check](./skills/ai-check/SKILL.md)：新しいコンテキストの AI が、要件と決まりの観点で見直して直す。
+- [human-check](./skills/human-check/SKILL.md)：合意が変わる・取り消しにくい・AI では判断できないことだけを人に問う。作業の外で気づいた具体的な問題は、`draft` ラベルの Issue にする。
+- [to-pr](./skills/to-pr/SKILL.md)：push して PR（概要・変更・AI が決めたこと）を作り、スカッシュマージする。
 - [prototype](./skills/prototype/SKILL.md)：話し合うだけでは決められない問いに、プロトタイプ（試作）で答えを出す。
 - [domain-modeling](./skills/domain-modeling/SKILL.md)：用語集・ADR・仕様の置き場所と書き方を定め、業務の言葉を詰める。
 - [grilling](./skills/grilling/SKILL.md)：問答の進め方。
