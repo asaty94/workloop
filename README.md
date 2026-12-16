@@ -18,7 +18,7 @@ Claude Code で、次の 2 つを別々に送ります。
 ### 人が呼び出すもの
 
 - [define](./skills/entry/define/SKILL.md)：考えや下書きの Issue（`draft` ラベルの付いた、まだ詰めていない Issue）を問答で詰め、作業の Issue を作るまで進める。問答で書いた文書は、Issue を作る前にマージする。
-- [execute](./skills/entry/execute/SKILL.md)：会話で決まった作業、または作業の Issue を、マージまで進める。実装する作業は dive、判断する作業は prototype に振り分ける。親 Issue を渡すと、すぐ始められる作業を 1 つ選ぶ。
+- [execute](./skills/entry/execute/SKILL.md)：会話で決まった作業、または作業の Issue を、マージまで進める。実装する作業は dive、判断する作業は prototype に振り分ける。親 Issue を渡すと、すぐ始められる作業を 1 つ選ぶ。始めるときに自分を Issue の担当者にし、担当者のいる Issue は選ばない。直接渡された Issue に担当者がいれば、続けてよいかを問う。
 - [triage](./skills/entry/triage/SKILL.md)：開いている Issue をすべてリポジトリの今の姿と照らし合わせ、閉じる・書き直す・紐付けを直すことで、どれもすぐ execute にかけられる状態に整える。下書きの Issue は、問答で詰めて `draft` ラベルを外す。GitHub を変える前に、1 件ずつ承認を求める。最後に、同じ目的の Issue を、承認を求めずに親 Issue にまとめる。
 - [retro](./skills/entry/retro/SKILL.md)：セッションを振り返り、次の作業がうまく進むように環境の直し方を提案し、次も起きそうなものを下書きの Issue にする。採る案は define か triage で詰め、要らないものは閉じる。
 - [wait-what](./skills/entry/wait-what/SKILL.md)：分からなかった説明を、前提から平易に言い直させる。
@@ -35,7 +35,7 @@ define → grill-with-docs → to-pr（文書が変わったとき）→ to-issu
 - [to-issue](./skills/parts/to-issue/SKILL.md)：決まったことを作業に分け、Issue を作って依存を紐付ける。下書きの Issue は、詰めた中身にして `draft` ラベルを外す。
 - [to-parent-issue](./skills/parts/to-parent-issue/SKILL.md)：複数の作業の Issue を、サブ Issue としてまとめる親 Issue を作る。
 
-execute から先は、次の順に進みます。dive の中で人に問うのは human-check だけで、問うことがなければそのままマージします。人にしかできない操作があるときだけ、step-by-step が wizard を呼んで操作を頼みます。リポジトリに変更が残らない作業では、PR を作らず、結果を Issue にコメントして閉じます（Issue がなければ会話で伝えます）。prototype は、案を選ぶときなどに人に問います。
+execute から先は、次の順に進みます。dive の中で人に問うのは human-check だけで、問うことがなければそのままマージします。人にしかできない操作があるときだけ、step-by-step が wizard を呼んで操作を頼みます。リポジトリに変更が残らない作業では、PR を作らず、結果を Issue にコメントして閉じます（Issue がなければ会話で伝えます）。途中で止まると、作りかけのコミットがあれば担当者を付けたままブランチ名と理由を Issue にコメントし、なければ担当者を外します。prototype は、案を選ぶときなどに人に問います。
 
 ```
 execute ─ 実装する作業 → dive：target → step-by-step → ai-check → human-check → to-pr
