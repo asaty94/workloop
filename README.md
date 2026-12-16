@@ -27,18 +27,19 @@ Claude Code で、次の 2 つを別々に送ります。
 
 ### AI が自動で使うもの
 
-execute から先は、次の順に進みます。dive の中で人に問うのは human-check だけで、問うことがなければそのままマージします。prototype は、案を選ぶときなどに人に問います。
+execute から先は、次の順に進みます。dive の中で人に問うのは human-check だけで、問うことがなければそのままマージします。人にしかできない操作があるときだけ、step-by-step が wizard を呼んで操作を頼みます。リポジトリに変更が残らない作業では、PR を作らず、結果を Issue にコメントして閉じます（Issue がなければ会話で伝えます）。prototype は、案を選ぶときなどに人に問います。
 
 ```
 execute ─ 実装する作業 → dive：target → step-by-step → ai-check → human-check → to-pr
         └ 判断する作業 → prototype → 答えを取り込む変更を dive へ
 ```
 
-- [dive](./skills/dive/SKILL.md)：1 つの作業を、下の 5 つのスキルを順に呼んでマージまで進める。
+- [dive](./skills/dive/SKILL.md)：1 つの作業を、target から to-pr までの 5 つのスキルを順に呼んでマージまで進める。
 - [target](./skills/target/SKILL.md)：何をするかと確かめ方を決め、作業用のブランチを用意する。
 - [step-by-step](./skills/step-by-step/SKILL.md)：要件を 1 つずつ進めて確かめ、コミットする。
+- [wizard](./skills/wizard/SKILL.md)：外部サービスの設定や秘密の値の入力など、人にしかできない操作を 1 段ずつ案内するスクリプトを作る。step-by-step の途中で、要るときだけ使う。
 - [ai-check](./skills/ai-check/SKILL.md)：新しいコンテキストの AI が、要件と決まりの観点で見直して直す。
-- [human-check](./skills/human-check/SKILL.md)：合意が変わる・取り消しにくい・AI では判断できないことだけを人に問う。作業の外で気づいた具体的な問題は、`draft` ラベルの Issue にする。
+- [human-check](./skills/human-check/SKILL.md)：合意が変わる・取り消しにくい・AI では判断できないことだけを人に問う。作業の外で気づいた具体的な問題と、後に回した要件は、`draft` ラベルの Issue にする。
 - [to-pr](./skills/to-pr/SKILL.md)：push して PR（概要・変更・AI が決めたこと）を作り、スカッシュマージする。
 - [prototype](./skills/prototype/SKILL.md)：話し合うだけでは決められない問いに、プロトタイプ（試作）で答えを出す。
 - [domain-modeling](./skills/domain-modeling/SKILL.md)：用語集・ADR・仕様の置き場所と書き方を定め、業務の言葉を詰める。
